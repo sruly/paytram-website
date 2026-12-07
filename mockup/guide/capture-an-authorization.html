@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture an authorization | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html" class="on" aria-current="page">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Take payments</p>
+    <h1>Capture an authorization</h1>
+    <p class="summary">Collect funds from an earlier authorization.</p>
+    <div class="prose"><div class="callout callout-warning">
+
+
+<p><strong>The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)</strong></p>
+</div>
+
+
+<p>If you have previously created an Auth only transaction that you want to then charge, you need to pass the ‘Auth_TransactionId’ field of that transaction to the Charge Card/ACH Subflow.</p>
+<p>You do not need to map all the other fields, but you do need to map:</p>
+<ul>
+<li>The Info_Amount field with the amount to charge, if different than the original Auth Amount.</li>
+<li>The Info_CardorACHorAUTH field to <strong>Auth</strong>.</li>
+<li>Do <strong>not</strong> map the CC-CreditCardToken field</li>
+</ul>
+<figure><img loading="lazy" src="img/4c5400b0cc31.png" alt=""></figure>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="authorize-a-card.html"><small>Previous</small>Authorize a card</a>
+      <a class="next" href="charge-ach.html"><small>Next</small>Charge a bank account (ACH)</a>
+    </div>
+  </main>
+  <aside class="toc">
+    
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

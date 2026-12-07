@@ -1,0 +1,14 @@
+# WordPress export: holds user accounts, password hashes and form submissions. Never commit.
+Site export/
+*.wpress
+*.sql
+
+node_modules/
+.DS_Store
+
+# Screenshots and text pulled from private Google Docs. Only recovered.json is needed.
+content/gdocs/*
+!content/gdocs/recovered.json
+
+# Internal notes
+research/

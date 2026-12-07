@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configure Paytram Free | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html" class="on" aria-current="page">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Paytram Free</p>
+    <h1>Configure Paytram Free</h1>
+    <p class="summary">Connect Authorize.net to the free package.</p>
+    <div class="prose"><h4>External Credential</h4>
+<ul>
+<li>Search for or navigate to <strong>Named Credentials</strong> in Setup</li>
+</ul>
+<figure><img loading="lazy" src="img/c4fe634feed9.png" alt=""></figure>
+
+<ul>
+<li>First, navigate to <strong>External Credential</strong> in the 2nd tab of the Named Credentials page and press New.</li>
+</ul>
+<figure><img loading="lazy" src="img/c7e70c1f9b0f.png" alt=""></figure>
+
+<ul>
+<li>You can specify any <strong>Label</strong> and <strong>Name</strong> for the External Credential, but we recommend that you follow our naming suggestions<ul>
+<li>Label - <strong>authorizeExternal</strong></li>
+<li>Name - <strong>authorizeExternal</strong></li>
+<li>Authentication Protocol - <strong>Custom</strong></li>
+</ul>
+</li>
+</ul>
+<p>Once complete, press <strong>Save</strong>.</p>
+<figure><img loading="lazy" src="img/22ddc59c146f.png" alt=""></figure>
+
+<ul>
+<li>View the Principal area on the newly created External Credential&#x20;</li>
+</ul>
+<figure><img loading="lazy" src="img/5fc2a10372aa.png" alt=""></figure>
+
+<ul>
+<li>Select New to create a new Principal.</li>
+<li>You will need your API key and Transaction Key from Authorize.net</li>
+</ul>
+<p>See {link} these instructions if you need help obtaining that from Authorize.net</p>
+<ul>
+<li>Set the following values for your Principal&#x20;</li>
+</ul>
+<p>Prinicial name = keys</p>
+<p>Sequence Number = 1</p>
+<p>Authentication Parameters - you need to create two Parameters</p>
+<ul>
+<li>Parameter 1<ul>
+<li>Name = name (you must specifically name it ‘name’ case sensitive)</li>
+<li>Value = Your Authorize.net API Key</li>
+</ul>
+</li>
+<li>Parameter 2<ul>
+<li>Name = transactionKey (you must specifically name it ‘transactionKey’ case sensitive)</li>
+<li>Value = Your Authorize.net Transaction Key</li>
+</ul>
+</li>
+</ul>
+<figure><img loading="lazy" src="img/5c23fe3c37cb.png" alt=""></figure>
+
+<ul>
+<li>Click <strong>Save</strong>.</li>
+<li>The following screen will appear. Click on Named Credentials on the top of the page (Red Arrow)</li>
+</ul>
+<h4>Named Credential</h4>
+<figure><img loading="lazy" src="img/b314c479fb6b.png" alt=""></figure>
+
+<ul>
+<li>Create a Named Credential by navigating to the first tab of the Named Credential settings page  and click New.&#x20;</li>
+</ul>
+<figure><img loading="lazy" src="img/d43d61b8e32a.png" alt=""></figure>
+
+<ul>
+<li>Complete the following values:<ul>
+<li>You can specify any <strong>Label</strong> and <strong>Name</strong> for the Named  Credential, but we recommend that you follow our naming suggestions</li>
+<li>Label - <strong>authorize</strong></li>
+<li>Name - <strong>authorize</strong></li>
+<li>Enabled for callouts - Keep <strong>ticked</strong> (true/enabled)</li>
+<li>External Credential - <strong>authorizeExternal</strong> (this is the external credential you just created in the previous step. If you named it something else, choose the external credential that you just created).</li>
+<li>URL<ul>
+<li>If using a <strong>live</strong> Authorize.net account <a href="https://apitest.authorize.net/xml/v1/request.api">https://api.authorize.net/xml/v1/request.api</a></li>
+<li>If using <strong>sandbox</strong> Authorize.net account&#x20;</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><a href="https://apitest.authorize.net/xml/v1/request.api">https://apitest.authorize.net/xml/v1/request.api</a></p>
+<ul>
+<li>Generate Authorization Header = keep <strong>ticked/true</strong></li>
+<li>Allow Formulas in HTTP Header  = keep <strong>ticked/true</strong></li>
+<li>Allow Formulas in HTTP Body  = keep <strong>ticked/true</strong></li>
+<li>Allowed Namespaces for Callouts = <strong>paytram</strong></li>
+</ul>
+<p>Press <strong>Save</strong></p>
+<figure><img loading="lazy" src="img/5a96fbd8294d.png" alt=""></figure>
+
+<h4>Permission Set</h4>
+<p>In order to give users access to this Named Credential they must be granted access through a permission set or through the user’s profile. You only need to give users who will be processing cards this permission.</p>
+<ul>
+<li>In Setup, search/navigate to <strong>Permission Sets</strong></li>
+<li>New</li>
+<li>Create a New Permission Set and give it a name and label - the values do not matter.</li>
+</ul>
+<p>Click <strong>Save</strong></p>
+<ul>
+<li>Select External Credential Principal Access (in the apps section)</li>
+</ul>
+<figure><img loading="lazy" src="img/7ec936871e25.png" alt=""></figure>
+
+<ul>
+<li>Select <strong>Edit</strong></li>
+<li>Add authorizeExternal - keys to the Enabled External Credential Principals</li>
+<li><strong>Save</strong></li>
+</ul>
+<figure><img loading="lazy" src="img/46f15cba5705.png" alt=""></figure>
+
+<h4>Assigning Permissions Set</h4>
+<ul>
+<li>You must assign 2 permission sets to users for them to be able to process cards.</li>
+<li>Assign the permission set that you just created (that includes the External Credential Principal</li>
+<li>Also assign Paytram Permissions - Base (which comes with the installation of Paytram).</li>
+</ul>
+<figure><img loading="lazy" src="img/7fa15bf35a52.png" alt=""></figure>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="free-install.html"><small>Previous</small>Install Paytram Free</a>
+      <a class="next" href="free-usage.html"><small>Next</small>Use Paytram Free</a>
+    </div>
+  </main>
+  <aside class="toc">
+    
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

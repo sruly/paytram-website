@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Paytram Free | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html" class="on" aria-current="page">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Paytram Free</p>
+    <h1>Use Paytram Free</h1>
+    <p class="summary">Charge a card with the free package.</p>
+    <div class="prose"><h4>Charge Card subflow</h4>
+<ul>
+<li>Paytram is used with Screen Flows. There are no other components available to charge cards.</li>
+<li>Paytram Free consists of 2 screen flows.<ul>
+<li>One flow can charge a card with the Authrorize.net Gateway<ul>
+<li>This flow is named ‘Paytram - Authorize.net - Charge Card’</li>
+<li>This is a protected/locked Flow, and cannot be edited or opened. It is to be used as a subflow to make the transaction of the credit card charge. See below for sample usage.</li>
+</ul>
+</li>
+<li>The other Flow is a Sample flow (see below)</li>
+</ul>
+</li>
+</ul>
+<h4>Sample Charge Card Screen Flow</h4>
+<ul>
+<li>Open the “Paytram - Authorize.net - SAMPLE Charge Card” Flow</li>
+<li>Note the components necessary for typical operation of this flow. You can use this flow as a starting point to make your own flow (save a copy of it for use), or use the principles you learn from the Sample Flow to make your own flow from scratch.</li>
+</ul>
+<p>The basic usage of the flow is&#x20;</p>
+<p><strong>Inputting values</strong></p>
+<ul>
+<li>A screen element where card inputs and customer inputs can be filled out<ul>
+<li>Typically, you’d want to collect Cardholder name, address, email, and phone, but these are <strong>not required</strong>. (these fields can be prefilled using typical flow default values, often in conjunction with a Get Record component as a previous step, for example, to get the name, address, phone, and email values from a contact record).</li>
+<li>You always <strong>need</strong> to have a field to input the <strong>amount to charge</strong>.</li>
+<li>The screen will <strong>need</strong> to contain the special Custom Action <strong>‘Secure Credit Card Input</strong>’ to display the card number, expiration, and CVV fields.</li>
+</ul>
+</li>
+</ul>
+<figure><img loading="lazy" src="img/c5fad396fa88.png" alt=""></figure>
+
+<p><strong>Making the Charge Transaction</strong></p>
+<ul>
+<li>The Subflow ‘Paytram - Authorize.net - Charge Card’ is what posts that actual transaction to Authorize.net, from the input values collected in the previous screen.</li>
+<li>The below table shows the inputs that this subflow can receive and the values that can be used with it.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>Explanation</strong></th>
+<th><strong>Typical Source of Value</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Info_Amount</td>
+<td>Amount to charge (<strong>required</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Opportunity Record)</td>
+</tr>
+<tr>
+<td>Info_City</td>
+<td>Cardholder Billing City (<strong>optional</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_CreditCardToken</td>
+<td>The encrypted credit card number and CVV form the secure credit card fields (<strong>required</strong>)</td>
+<td>First Screen &gt; Secure Card Input &gt; Tokenized Card</td>
+</tr>
+<tr>
+<td>Info_Email</td>
+<td>Cardholder Email (<strong>optional</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_ExpirationDate</td>
+<td>The expiration date of the credit card from the the secure credit card fields (<strong>required</strong>)</td>
+<td>First Screen &gt; Secure Card Input &gt; Expiry Date</td>
+</tr>
+<tr>
+<td>Info_ExternalNamedCredential</td>
+<td>The name of the External Credential created as part of the Configuration when Paytram was set up. (<strong>required</strong>)</td>
+<td>This is static text of the name (not the label) of the External Credential. In the sample flow, the value is stored in a Flow Resource called ‘externalNamedCredential’. If you used the suggested naming convention ‘authorizeExternal’ recommended in the configuration documentation when creating the external credential, you don’t need to change anything for the sample flow to work. Otherwise, see below.</td>
+</tr>
+<tr>
+<td>Info_FirstName</td>
+<td>Cardholder First Name (<strong>required</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_LastName</td>
+<td>Cardholder Last Name (<strong>required</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_NamedCredential</td>
+<td>The name of the Named Credential created as part of the Configuration when Paytram was set up. (<strong>required</strong>)</td>
+<td>This is static text of the name of the Named Credential. In the sample flow, the value is stored in a Flow Resource called ‘namedCredential’. If you used the suggested naming convention ‘authorize’ recommended in the configuration documentation when creating the named credential, you don’t need to change anything for the sample flow to work. Otherwise, see below.</td>
+</tr>
+<tr>
+<td>Info_State</td>
+<td>Cardholder Billing State (<strong>optional</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_Street</td>
+<td>Cardholder Billing Street (<strong>optional</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+<tr>
+<td>Info_Zip</td>
+<td>Cardholder Billing Zip Code (<strong>optional</strong>)</td>
+<td>A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)</td>
+</tr>
+</tbody></table></div>
+<figure><img loading="lazy" src="img/c98cdcf43f6a.png" alt=""></figure>
+
+<p>Click <strong>done</strong>.</p>
+<p><strong>Named Credential and External Credential</strong></p>
+<ul>
+<li>The sample screenflow includes 2 resources called namedCredential externalNamedCredential. These are preset with the values, authorize and authorizeExternal, as mentioned above.&#x20;</li>
+<li>Ensure that these two constants in the Toolbox Manager are spelled correctly and are case-sensitive. If you named your named or external credential something else, update them here for the sample flow to work. If you are creating a new flow from scratch, we recommend storing the correct values in a Constant resource as well.</li>
+</ul>
+<figure><img loading="lazy" src="img/d8387c0d658c.png" alt=""></figure>
+
+<figure><img loading="lazy" src="img/047a6ac59d9f.png" alt=""></figure>
+
+<p><strong>Transaction Response from Gateway</strong></p>
+<ul>
+<li>Transactions will always either be <strong>successful</strong> or <strong>error</strong>.</li>
+<li>The result is stored in a flow variable called <strong>‘WasError’</strong> (Outputs from Authorize.net &gt; Was Error) which is true or false (false = successful charge).<ul>
+<li>This field is useful to determine the next steps in the screenflow - for example to display an error screen or continue with the rest of the desired workflow.</li>
+</ul>
+</li>
+</ul>
+<figure><img loading="lazy" src="img/d81b73b0070c.png" alt=""></figure>
+
+<ul>
+<li>3 other values are set from the gateway response<ul>
+<li>Gateway Log Record<ul>
+<li>Each transaction whether successful or error creates a record log with details of the transaction</li>
+</ul>
+</li>
+<li>Transaction ID<ul>
+<li>If successful, the transaction ID is stored here</li>
+</ul>
+</li>
+<li>Error Message<ul>
+<li>If error, the complete error message from the gateway is stored here</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>A typical usage would be to have a decision resource in the screenflow after the processing  is attempted to determine if it was successful or not.</p>
+<ul>
+<li>If successful, a typical post process would be to display the transaction ID on a screen element, and have the flow continue by creating payment records on a custom object for you to record the payment. You can create these records, if desired, on any object you’d like by using the standard Flow Create Records element. We recommend storing a lookup to the gateway log record with the transaction id, date, and payment amount, among other fields.</li>
+<li>If there is an error, you would likely want to display the error message to the user on a screen component.<ul>
+<li>In the Sample screenflow, if the processing errored, the original credit card input screen is viewed again, with the error message displayed on top. But you are able to display this error message anywhere you’d like.</li>
+</ul>
+</li>
+</ul>
+<figure><img loading="lazy" src="img/0815f5800a04.png" alt=""></figure>
+
+<h4>Gateway Logs object</h4>
+<ul>
+<li>In AppLauncher select Gateway Logs</li>
+<li>This object Displays a record of all the transactions that have occurred during credit card processing.&#x20;</li>
+<li>If you click on the individual transactions, it gives you information about each transaction.</li>
+</ul>
+<figure><img loading="lazy" src="img/1a98d9ed2594.png" alt=""></figure>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="free-configure.html"><small>Previous</small>Configure Paytram Free</a>
+      <span></span>
+    </div>
+  </main>
+  <aside class="toc">
+    
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

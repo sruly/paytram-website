@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo | Paytram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L10 14.8l-5.3 2.9 1.2-5.9L1.4 7.7l6-.7z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 38 27"><path fill="#00A1E0" d="M15.8 3.1A6.6 6.6 0 0 1 20.6 1a6.7 6.7 0 0 1 5.8 3.4 8 8 0 0 1 3.3-.7A8.2 8.2 0 0 1 38 11.9a8.2 8.2 0 0 1-9.8 8 6 6 0 0 1-7.9 2.4 6.9 6.9 0 0 1-12.8-.3 6.3 6.3 0 0 1-1.3.1A6.4 6.4 0 0 1 0 15.7a6.4 6.4 0 0 1 3.2-5.6A7.3 7.3 0 0 1 2.6 7.2 7.3 7.3 0 0 1 15.8 3.1z"/></symbol>
+</svg>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#solutions">Solutions</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a class="on" href="demo.html">Demo</a></li>
+      <li><a href="https://fast-track-digital.gitbook.io/paytram-documentation/">Guide</a></li>
+      <li><a href="partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow">Demo</p>
+    <h1>See Paytram in action.</h1>
+    
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:980px">
+    <div class="video"><iframe id="vid" src="https://player.vimeo.com/video/1150383992?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Paytram demo"></iframe></div>
+    <div class="chapters">
+      <button class="chapter" data-t="0"><b>0:00</b><span>The payment experience your customers see</span></button>
+      <button class="chapter" data-t="308"><b>5:08</b><span>The admin configuration behind it</span></button>
+    </div>
+    <div class="path alt" style="margin-top:48px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div><h3>Want to see it with your own data model?</h3><p style="margin-top:6px">Book 15 minutes and we'll walk through your use case.</p></div>
+      <a class="btn btn-primary arrow" href="https://cal.com/sruly/15" style="margin-top:0">Book a demo</a>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.chapter').forEach(b=>b.onclick=()=>{
+  document.getElementById('vid').src='https://player.vimeo.com/video/1150383992?dnt=1&title=0&byline=0&portrait=0&autoplay=1#t='+b.dataset.t+'s';
+});
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="img/logo.png" alt="Paytram">
+        <p>Native payment processing for Salesforce.<br>Built by Fast Track Digital.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#security">Security</a></li><li><a href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="https://fast-track-digital.gitbook.io/paytram-documentation/">Guide</a></li><li><a href="demo.html">Demo video</a></li><li><a href="#">FAQ</a></li><li><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754">AppExchange</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="https://cal.com/sruly/15">Book a demo</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Fast Track Digital</span></div>
+  </div>
+</footer>
+<div class="mock-note">Mockup v2</div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read this first | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html" class="on" aria-current="page">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Start here</p>
+    <h1>Read this first</h1>
+    <p class="summary">How Paytram works and what to set up before you build.</p>
+    <div class="prose"><h2 id="usage-fundamentals">Usage Fundamentals</h2>
+<p>Paytram is used exclusively with Salesforce Screen Flows, so you must have Salesforce Flow skills in order to use Paytram. There are no preconfigured components provided to create payment forms. Instead, you will create payments by creating your own Screen Flows, with your own fields, which can be launched from a record, a Lightning page, or as a scheduled flow.This ensures that Paytram can work with all versions of Salesforce and with your desired workflow.</p>
+<h3 id="paytram-components-include">Paytram Components include:</h3>
+<ul>
+<li>Custom components for use in Screen Flows, consisting of:<ul>
+<li>A secure credit card field component.</li>
+<li>A Paytram Process Card button to be used in Screen Flows instead of the default Flow ‘Next’’ button.</li>
+<li>Flows (utilized as Subflows) that perform the actual process of making payments, saving cards, voiding payments, and issuing refunds.</li>
+</ul>
+</li>
+</ul>
+<h2 id="planning-your-screen-flows">Planning your Screen Flows</h2>
+<p>When creating your own Screen Flows to use with Paytram, you will always need to include some key data to pass to the Payram Subflow Components. The following table summarizes the most important data points to be mindful of as you set out to design a Screen Flow.&#x20;</p>
+<br>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Desired Action:</th>
+<th>Data Needed to map to Paytram Components:</th>
+<th>Most Likely Next Steps in your Screen Flow:</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><p>Charge a new card</p><p>Or Authorize a new Charge</p></td>
+<td><ul><li>The Amount to charge/authorize</li><li>Tokenized credit card number</li><li>Named Credential</li><li>External Credential</li><li>Paytram External Credential</li></ul></td>
+<td>Create a record in Salesforce that represents the charge/authorization  that was made (e.g., a Payment record)</td>
+</tr>
+<tr>
+<td>Void a charge</td>
+<td><ul><li>Transaction ID of the charge you want to void</li><li>Named Credential</li></ul></td>
+<td>Update the Payment record to indicate that it was voided.</td>
+</tr>
+<tr>
+<td>Refund a charge</td>
+<td><ul><li>Transaction ID of the charge you want to refund</li><li>Amount to refund</li><li>Named Credential</li></ul></td>
+<td>Create a new record that represents the refunded amount (e.g., a negative payment record).</td>
+</tr>
+<tr>
+<td>Save a card securely</td>
+<td><ul><li>Tokenized credit card number</li><li>Named Credential</li><li>External Credential</li><li>Paytram External Credential</li></ul></td>
+<td>Create a record in Salesforce that represents the saved card (eg a Payment Method record).</td>
+</tr>
+<tr>
+<td>Charge a saved card</td>
+<td><ul><li>Named Credential</li><li>Customer Profile ID of the customer you’d like to charge</li><li>Payment Profile ID of the card you’d like to charge</li></ul></td>
+<td>Create a record in Salesforce that represents the charge/authorization  that was made (e.g., a Payment record)</td>
+</tr>
+<tr>
+<td>Creating recurring payments</td>
+<td><ul><li>Past dated records to reflect the date to charge, OR</li><li>A record with a day of month to charge</li><li>A related payment method to use for the charge</li></ul></td>
+<td><p><br></p></td>
+</tr>
+</tbody></table></div>
+<h2 id="this-documentation-explains-the-principals">This documentation explains the principals</h2>
+<p>The following instructions demonstrate how to perform each type of process (e.g., Charge, Void, Refund etc) separately. You can choose to follow these instructions or to use them as inspiration to create your own Screen Flows and then combine them into a single Flow. Depending on your use case, you can create a Flow to process a payment and another Flow to save a card for future use. Or you may want to give the user options to do both within a single Flow. Apply the illustrated techniques to build your Flows to suit your unique needs and workflows. Similarly for voids and refunds, you can design a single Screen Flow that has the option to void or refund, with a decision that sets the parameters correctly depending on the user&#39;s choice at runtime.</p>
+<div class="callout callout-warning">
+
+
+<p><strong>The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)</strong></p>
+</div>
+
+
+<br>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <span></span>
+      <a class="next" href="install.html"><small>Next</small>Install Paytram</a>
+    </div>
+  </main>
+  <aside class="toc">
+    <p>On this page</p><ul><li class="l2"><a href="#usage-fundamentals">Usage Fundamentals</a></li><li class="l3"><a href="#paytram-components-include">Paytram Components include:</a></li><li class="l2"><a href="#planning-your-screen-flows">Planning your Screen Flows</a></li><li class="l2"><a href="#this-documentation-explains-the-principals">This documentation explains the principals</a></li></ul>
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

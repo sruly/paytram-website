@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Accept Blue | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html" class="on" aria-current="page">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Connect your gateway</p>
+    <h1>Connect Accept Blue</h1>
+    <p class="summary">Credentials and setup for Accept Blue.</p>
+    <div class="prose"><p>In this step you will first create two <strong>External credentials</strong>, use a special Paytram <strong>Flow</strong> to convert your API key and PIN into a special encoded format for use with Paytram, and finally create two Named credentials.</p>
+<div class="callout callout-warning">
+
+
+<p>Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.</p>
+</div>
+
+
+<h2 id="retrieve-or-create-your-api-keys-from-the-gateway">Retrieve or create your API keys from the Gateway</h2>
+<p>You will need 2 keys. Copy these to a separate document so you can reference them in a later step.</p>
+<ul>
+<li>A Tokenization Key (you will use this key as is)</li>
+<li>An API Key and Pin number (you will convert this key/pin to an encoded format in the next step)</li>
+</ul>
+<figure><img loading="lazy" src="img/10c376c866ac.png" alt=""><figcaption><p>When creating Key, choose from Tokenzation or API key types</p></figcaption></figure>
+
+<h3 id="convert-your-api-key-and-pin-to-an-encoded-format">Convert your API Key and Pin to an encoded format</h3>
+<ol>
+<li>Go to App Launcher &gt; Paytram Accept Blue Settings</li>
+</ol>
+<figure><img loading="lazy" src="img/a6bed6430446.png" alt=""></figure>
+
+<ol start="2">
+<li>Enter your Accept Blue API key and PIN number (Pin is required) and click Generate.<br>You can get these values on the Accept Blue Gateway &gt; Control Panel &gt; Source Management</li>
+</ol>
+<figure><img loading="lazy" src="img/daf0d5358865.png" alt=""></figure>
+
+<ol start="2">
+<li><p>Copy the generated encoded string (staring with the word &quot;Basic&quot;) to your clipboad for use in the next step. You will use this value in Paytram, not the original API key/pin<br></p>
+<figure><img loading="lazy" src="img/2ddce52c8efa.png" alt=""></figure></li>
+</ol>
+<h3 id="external-credentials">External Credentials</h3>
+<p>To create the first credential:</p>
+<ol>
+<li><p>Navigate to Setup &gt; Named Credentials.</p>
+</li>
+<li><p>Click the External Credentials tab.<br></p>
+<figure><img loading="lazy" src="img/_need-accept-blue-01.svg" alt=""></figure></li>
+<li><p>Click New.</p>
+</li>
+<li><p>Enter the following values:</p>
+</li>
+<li><p>Label and Name: noauth</p>
+</li>
+<li><p>Authentication Protocol: No Authentication</p>
+</li>
+<li><p>Click Save.&#x20;</p>
+</li>
+<li><p>In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.<br><br>Add the following values:</p>
+<figure><img loading="lazy" src="img/_need-accept-blue-02.svg" alt=""></figure></li>
+<li><p>Parameter name: blank</p>
+</li>
+<li><p>Sequence Number: 1</p>
+</li>
+<li><p>Click Save.<br></p>
+</li>
+</ol>
+<p><strong>Navigate back to the External Credential tab to create the second External credential.</strong>&#x20;</p>
+<ol>
+<li>Click New.</li>
+<li>Enter the following values:</li>
+<li><ol>
+<li>Label and Name: AcceptBlueExternal</li>
+<li>Authentication Protocol: Custom</li>
+</ol>
+</li>
+<li>Click Save.&#x20;</li>
+<li>In the newly created credential, scroll down to locate the Principals section and click New to create a new Principal. Add the following values:</li>
+<li><ol>
+<li>Parameter name: keys</li>
+<li>Sequence Number: 1</li>
+</ol>
+</li>
+<li>Click Add to add an Authentication Parameter. Add the following values:<ol>
+<li><p>Name: token</p>
+</li>
+<li><p>Value:  (Paste the value you copied earlier of the Tokenization Key)\ <br></p>
+<figure><img loading="lazy" src="img/_need-accept-blue-03.svg" alt=""></figure></li>
+</ol>
+</li>
+<li>Click Save.</li>
+</ol>
+<h3 id="named-credentials">Named Credentials<br></h3>
+<p>From Setup, navigate to Named Credentials.&#x20;</p>
+<p>In the Named Credentials tab:</p>
+<ol>
+<li>Click New and complete the following field values:</li>
+<li><ol>
+<li><p>Label and Name: ‘AcceptBlue’.</p>
+</li>
+<li><p>URL field:</p>
+<ol>
+<li>Depends on whether you are accessing the Production Enviroment of the Gateway, or the Sandbox enviroment:<ol>
+<li>Production: <a href="https://api.accept.blue/api/v2">https://api.accept.blue/api/v2</a></li>
+<li>Sandbox: <a href="https://api.develop.accept.blue/api/v2">https://api.develop.accept.blue/api/v2</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><p>Enabled for Callouts: true.</p>
+</li>
+<li><p>For the External Credential, select the ‘noauth’ credential you previously created.</p>
+</li>
+<li><p>Select all Callout Options.</p>
+</li>
+<li><p>Allowed Namespaces for Callouts: ‘paytram’.<br></p>
+<figure><img loading="lazy" src="img/333f3e242598.png" alt=""></figure></li>
+</ol>
+</li>
+<li>Click Save.&#x20;</li>
+<li>In the newly created record, scroll down to the Custom Headers section and click New.<br><br><img loading="lazy" src="img/bb19462fff6f.png" alt=""><br></li>
+<li>Complete the following field values:</li>
+<li><ol>
+<li>Name: Authorization</li>
+<li>Value: paste the ‘Basic’ character string that you copied earlier from the Token Generator Flow.</li>
+<li>Sequence Number: 1</li>
+</ol>
+</li>
+<li>Click Save.</li>
+</ol>
+<h4>Now create the second Named credential.&#x20;</h4>
+<p>From the Named Credentials tab:</p>
+<ol>
+<li>Click New and complete the following fields:</li>
+<li><ol>
+<li>Label and Name: ‘AcceptBluePaytram’</li>
+<li>URL: <a href="https://gateway.paytram.io">https://gateway.paytram.io</a></li>
+<li>Enable for Callouts: true</li>
+<li>For the External Credential, select the ‘AcceptBlueExternal’ external credential you previously created.</li>
+<li>Select all Callout Options.</li>
+<li>Allowed Namespaces for Callouts: ‘paytram’.<br><br><img loading="lazy" src="img/_need-accept-blue-04.svg" alt="">\ <br></li>
+</ol>
+</li>
+</ol>
+<p>Click Save.</p>
+<h2 id="permissions">Permissions</h2>
+<p>Continue to set <a href="permissions.html">permissions</a>&#x20;</p>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="licensing.html"><small>Previous</small>Licensing</a>
+      <a class="next" href="authorize-net.html"><small>Next</small>Connect Authorize.net</a>
+    </div>
+  </main>
+  <aside class="toc">
+    <p>On this page</p><ul><li class="l2"><a href="#retrieve-or-create-your-api-keys-from-the-gateway">Retrieve or create your API keys from the Gateway</a></li><li class="l3"><a href="#convert-your-api-key-and-pin-to-an-encoded-format">Convert your API Key and Pin to an encoded format</a></li><li class="l3"><a href="#external-credentials">External Credentials</a></li><li class="l3"><a href="#named-credentials">Named Credentials</a></li><li class="l2"><a href="#permissions">Permissions</a></li></ul>
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,1659 @@
+> Agents can also search and read this documentation through its [MCP server](https://fast-track-digital.gitbook.io/paytram-documentation/~gitbook/mcp).
+
+# Download Links (All Gateways)
+
+{% hint style="info" %}
+For Sandbox installation, replace **login**.salesforce.com with **test**.salesforce.com
+{% endhint %}
+
+### Paytram Base (Free)
+
+<https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754>
+
+### Paytram Plus (requires Base to be installed)
+
+<https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000WfUfIAK>
+
+### Gateway Specific Links (requires Plus to be installed)
+
+| Gateway       | Link                                                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Accept Blue   | [Link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000kulZIAQ)                                     |
+| Authorize.net | [Link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000LB6vIAG)                                     |
+| Cardknox      | [Link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000Lxt7IAC)                                     |
+| Stripe        | [Link](https://login.salesforce.com/packagihttps://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000WfXtIAK) |
+| USAePay       | [Link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000KU0LIAW)                                     |
+| NMI           | [Link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tPf000000w27tIAA)                                     |
+|               |                                                                                                                               |
+
+
+# Paytram Free Installation
+
+### **Install Paytram from the Appexchange**
+
+<https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754>
+
+• Choose **‘Install for All Users**’ and press install.![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXf_Ln5gSdikINbipR55QBsaizQobP7YcKfu6C15kgcNdK9V4FdQ4SUnvjF-T7ATcSfNaIW5gWU0sXo265zC5_061c0GHGO3MveropijjkZGoSE4cb9OC9wTrmKzTb0vILsVQUBXdJ5kFEIdfbtOv1Ey_zOr?key=nVhw3k0RX23fjK_8gjj7KA)
+
+* Once the package is installed you can start the configuration for Authorize.net.
+* The below instructions are intended for usage on the Authorize.net Gateway. **If you will be purchasing Paytram Plus** on a different gateway, you do not need to follow the rest of these instructions. Instead, follow the instructions specific to the gateway you would like to configure for.
+
+#### Components Included
+
+* Screenflow to process payments
+* Sample screenflow to see typical usage
+* Gateway Log object
+* Payment Method object (this object is not used in Paytram Free)
+* Various Apex and LWC components
+
+
+# Paytram Free Configuration
+
+#### External Credential
+
+* Search for or navigate to **Named Credentials** in Setup
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXecxJccy_xL1qEji0Sb_jPPKWOZ9Nj-5Aah1EwQ_w-tvPalOlYFbJjfisrfR0ucKzRdL9eN6ns1GTJv7v6iBjv04opkFBh-D8Gr4JItR6TWX10bLAKC_W04FcJUEkC4Mq6tPMNwrZaN3uI2VFEtZ-7PHuPY?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* First, navigate to **External Credential** in the 2nd tab of the Named Credentials page and press New.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfAqaJVzmh0n9347NOFOJhgvmwTGHkHBc6HiY5u8rRdS5gQ8cjGAAGd_5pU3CRfCR204LlMhRCE8PuFo2EVHtsIz1OGuL2nByYBM3pQfD9P4qjWxwOvtwOCtHr91dFvZVPoZ2dAuC3ivZ59NsE7c6Gztfbc?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* You can specify any **Label** and **Name** for the External Credential, but we recommend that you follow our naming suggestions
+  * Label - **authorizeExternal**
+  * Name - **authorizeExternal**
+  * Authentication Protocol - **Custom**
+
+Once complete, press **Save**.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXddbJAJUe6yv9h9nL6aYiF3r_B3jXdQD6j57sM5QGlvH7wr5fX7aEZUjw7pLbR_5Ynw8vY4SA30O43YP-xK97UZRsCF-pNEDvU-f_yOCZEaCzVjEDuKVr4n0ul5mCqik2DrHJ5kNpb3SaKycWJNEIARiHw?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* View the Principal area on the newly created External Credential&#x20;
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcF2onXVZJRP7rg5zzJ1NkSHDW6v3vEFgw7JJi8uTWyZj_nnaOm6S3zuBDk25d8-KoxkuKL1w5SC6SnndXqEIMxygw8e11a0zjhjUUXYXi3Lk-ELjnQhF4JFeAfPfT4roXtSLoHLse_7RdpVZEuJw7RC1Xe?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* Select New to create a new Principal.
+* You will need your API key and Transaction Key from Authorize.net
+
+See {link} these instructions if you need help obtaining that from Authorize.net
+
+* Set the following values for your Principal&#x20;
+
+Prinicial name = keys
+
+Sequence Number = 1
+
+Authentication Parameters - you need to create two Parameters
+
+* Parameter 1
+  * Name = name (you must specifically name it ‘name’ case sensitive)
+  * Value = Your Authorize.net API Key
+* Parameter 2
+  * Name = transactionKey (you must specifically name it ‘transactionKey’ case sensitive)
+  * Value = Your Authorize.net Transaction Key
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXe6abYhlIQ8Pn46_h3aNrKB6Hfe954vwrkKABiPW-qgFa4q89NgmQAn9Tsy1MAnTxk244QwUmfJj_MICPrCgu9mSOH5kjDMLEmvu909kmne5ts8tFQEwGXFlkKo5fZX5NA30qK7-OksK1ljcbF0tbj9irU?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* Click **Save**.
+* The following screen will appear. Click on Named Credentials on the top of the page (Red Arrow)
+
+#### Named Credential
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcDDSErIzAcPvLZfHel3caZbbbJyGtympqWYkMjOMaBILxWuNzRxkfwBK-xnWmHrfwn0P0ZMgx6feIAArdRNWaH8eJWnVNOWUrbs-EyPR11cVNv3hDOyj-H1X-z3HcwPzeWjFVQLEkXASFWgvTJJO1ru_s?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* Create a Named Credential by navigating to the first tab of the Named Credential settings page  and click New.&#x20;
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdV7-9ayv11Mnwgph7iRBhJclilX_iKEH9BhiBZdHj_AQSN3-RwIMwVsJ1sB_JiY1uvG-F7zbN3V3IWFiV-BuyH1-_9AeFmF-0vie-kFbMKsBX0QYtjy9E9adwKCjHaDkWH3_EHsCcCBF77YL1fFppEUYeC?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* Complete the following values:
+  * You can specify any **Label** and **Name** for the Named  Credential, but we recommend that you follow our naming suggestions
+  * Label - **authorize**
+  * Name - **authorize**
+  * Enabled for callouts - Keep **ticked** (true/enabled)
+  * External Credential - **authorizeExternal** (this is the external credential you just created in the previous step. If you named it something else, choose the external credential that you just created).
+  * URL
+    * If using a **live** Authorize.net account [https://api.authorize.net/xml/v1/request.api](https://apitest.authorize.net/xml/v1/request.api)
+    * If using **sandbox** Authorize.net account&#x20;
+
+<https://apitest.authorize.net/xml/v1/request.api>
+
+* Generate Authorization Header = keep **ticked/true**
+* Allow Formulas in HTTP Header  = keep **ticked/true**
+* Allow Formulas in HTTP Body  = keep **ticked/true**
+* Allowed Namespaces for Callouts = **paytram**
+
+Press **Save**
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfuUIZU1IqosXEIG9fMCUenen8JYpYyGb1rvSKD6AS99VLbeu9NM1mAu-6lR5qN1-JJTDCR-Cy-B8sYdyKLYKkDpZISK02c0pFr93fe1Bd3lMhVPTpl_4Uf-tJ4j7FuFjO8c3fyGga0hsTeQgUTUM-4rMbD?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+#### Permission Set
+
+In order to give users access to this Named Credential they must be granted access through a permission set or through the user’s profile. You only need to give users who will be processing cards this permission.
+
+* In Setup, search/navigate to **Permission Sets**
+* New
+* Create a New Permission Set and give it a name and label - the values do not matter.
+
+Click **Save**
+
+* Select External Credential Principal Access (in the apps section)
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcpwO30zrz7SdqTS2EEQndFj9xkR1ORDrvtDwhNwmrbuXaRRNupcZXCIf6wOXIoMxiEm_Yjj2ckE18MmmZjgi52E6lr3CyzUN-YNMEkKavp61KbFYw7CVPn8dKCqSS7HELWG4U8AOoyt2RiiKUVT3KujOo?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* Select **Edit**
+* Add authorizeExternal - keys to the Enabled External Credential Principals
+* **Save**
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXd7riH8i9xJfCnDev9yE9OdqkqqIrhTP-r4wd2DPrtsCc0LUZ_r2uq31QOq_51jc0Q6r-ihWapt1JFnz_9onS1uk_1JanxJMtAJFZkyc_Zmqf28LKtMrg4LGIhagXumn7UnkEdlJmXHXMTCaeCYVtGy-VG9?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+#### Assigning Permissions Set
+
+* You must assign 2 permission sets to users for them to be able to process cards.
+* Assign the permission set that you just created (that includes the External Credential Principal
+* Also assign Paytram Permissions - Base (which comes with the installation of Paytram).
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdaSQLckdS8vaSA9V7oFDxmbAgBgsRQ1zqcm9X2E3yf3OAiVkHtT4uW0W0rhmvjTGXbdkgHqAdpqWD3iyrWWQENWRQOu7kfi_d4TqzbF-DST_qs7F5Kjy4srYplGnKR5iRV7WB4P9sq-IkRZuFsxn7NU9o?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+
+# Paytram Free Usage
+
+#### Charge Card subflow
+
+* Paytram is used with Screen Flows. There are no other components available to charge cards.
+* Paytram Free consists of 2 screen flows.
+  * One flow can charge a card with the Authrorize.net Gateway
+    * This flow is named ‘Paytram - Authorize.net - Charge Card’
+    * This is a protected/locked Flow, and cannot be edited or opened. It is to be used as a subflow to make the transaction of the credit card charge. See below for sample usage.
+  * The other Flow is a Sample flow (see below)
+
+#### Sample Charge Card Screen Flow
+
+* Open the “Paytram - Authorize.net - SAMPLE Charge Card” Flow
+* Note the components necessary for typical operation of this flow. You can use this flow as a starting point to make your own flow (save a copy of it for use), or use the principles you learn from the Sample Flow to make your own flow from scratch.
+
+The basic usage of the flow is&#x20;
+
+**Inputting values**
+
+* A screen element where card inputs and customer inputs can be filled out
+  * Typically, you’d want to collect Cardholder name, address, email, and phone, but these are **not required**. (these fields can be prefilled using typical flow default values, often in conjunction with a Get Record component as a previous step, for example, to get the name, address, phone, and email values from a contact record).
+  * You always **need** to have a field to input the **amount to charge**.
+  * The screen will **need** to contain the special Custom Action **‘Secure Credit Card Input**’ to display the card number, expiration, and CVV fields.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdseSJ1twwoX1hvDYeY9-6uxvVbEQmp-os5jmB-tKn-ZdxqlXboyv3AxCm4f9r6BTvVfy6oKUSUqV58il-sN-iOpG8OeC8s79F15P59I9qVGscHl7hlvkuW0fZRkVFAosdVVmyVIkhk0F2K2ORCU-IAI4I?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+**Making the Charge Transaction**
+
+* The Subflow ‘Paytram - Authorize.net - Charge Card’ is what posts that actual transaction to Authorize.net, from the input values collected in the previous screen.
+* The below table shows the inputs that this subflow can receive and the values that can be used with it.
+
+| **Input**                     | **Explanation**                                                                                                  | **Typical Source of Value**                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Info\_Amount                  | Amount to charge (**required**)                                                                                  | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Opportunity Record)                                                                                                                                                                                                                                                                                                    |
+| Info\_City                    | Cardholder Billing City (**optional**)                                                                           | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_CreditCardToken         | The encrypted credit card number and CVV form the secure credit card fields (**required**)                       | First Screen > Secure Card Input > Tokenized Card                                                                                                                                                                                                                                                                                                                                                                   |
+| Info\_Email                   | Cardholder Email (**optional**)                                                                                  | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_ExpirationDate          | The expiration date of the credit card from the the secure credit card fields (**required**)                     | First Screen > Secure Card Input > Expiry Date                                                                                                                                                                                                                                                                                                                                                                      |
+| Info\_ExternalNamedCredential | The name of the External Credential created as part of the Configuration when Paytram was set up. (**required**) | This is static text of the name (not the label) of the External Credential. In the sample flow, the value is stored in a Flow Resource called ‘externalNamedCredential’. If you used the suggested naming convention ‘authorizeExternal’ recommended in the configuration documentation when creating the external credential, you don’t need to change anything for the sample flow to work. Otherwise, see below. |
+| Info\_FirstName               | Cardholder First Name (**required**)                                                                             | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_LastName                | Cardholder Last Name (**required**)                                                                              | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_NamedCredential         | The name of the Named Credential created as part of the Configuration when Paytram was set up. (**required**)    | This is static text of the name of the Named Credential. In the sample flow, the value is stored in a Flow Resource called ‘namedCredential’. If you used the suggested naming convention ‘authorize’ recommended in the configuration documentation when creating the named credential, you don’t need to change anything for the sample flow to work. Otherwise, see below.                                       |
+| Info\_State                   | Cardholder Billing State (**optional**)                                                                          | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_Street                  | Cardholder Billing Street (**optional**)                                                                         | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+| Info\_Zip                     | Cardholder Billing Zip Code (**optional**)                                                                       | A screen that has an input for the end user to fill out, or is prefilled from a record (i.e. Contact Record)                                                                                                                                                                                                                                                                                                        |
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcSUk7iFCzCjayMM0-h02EwNHXoOo1_nS_uZOwp4VeFDp3LKfWygD_1J6IvUBNKr2EQH23tSluY_l66BU7Wf78YtptTiIbiLAyJuCxYHXeo6BYLyeDz0Z7vakYDeWGYpHtXHG4uHe0bQ0dABPTw2V-2aXEk?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+Click **done**.
+
+**Named Credential and External Credential**
+
+* The sample screenflow includes 2 resources called namedCredential externalNamedCredential. These are preset with the values, authorize and authorizeExternal, as mentioned above.&#x20;
+* Ensure that these two constants in the Toolbox Manager are spelled correctly and are case-sensitive. If you named your named or external credential something else, update them here for the sample flow to work. If you are creating a new flow from scratch, we recommend storing the correct values in a Constant resource as well.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeHUBUUFj1LOOBRsMeRzpJ3jH3yN0WrmtUYM_e9JFxDwnLWJ3DxmXK1IiK5LCdD5qRJ8Z6suwRy52V5_2i6_vtngNyWia1YwAEgL_L9FPrJ_B_1l3Z3JMml-KY9Xm4SEo8pZH4EyuOeG4ltnimoyMaTxOJ3?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeU-XfW2jCNG11fOGHsCNCJCvaUtAFYqY3QdgaWbU8I1Hwk2Yex99rbQ3NTLLtQOnHYH9qDCrL5HQ_SYymdEcJ02UJURpvIUc2HzS_w8EC-Hfh2n54KRXW0w5wgZzmEPZ50crY5gtqiSbtDCKExJrpBPIW8?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+**Transaction Response from Gateway**
+
+* Transactions will always either be **successful** or **error**.
+* The result is stored in a flow variable called **‘WasError’** (Outputs from Authorize.net > Was Error) which is true or false (false = successful charge).
+  * This field is useful to determine the next steps in the screenflow - for example to display an error screen or continue with the rest of the desired workflow.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcAb7cK6jvSmSZpAbpADQdCi-tzhdptcqwAv1hET8ryxIRTT35w9Z4t73iVxmVjmQFfB4v9QPk-3sloRqYnXAfrACGsUeYvCEo11ul4NUkZouuDDtAtzD6HYLW-HCN4HApM5DOCQ85AgRTbA9k7KoL8hf29?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+* 3 other values are set from the gateway response
+  * Gateway Log Record
+    * Each transaction whether successful or error creates a record log with details of the transaction
+  * Transaction ID
+    * If successful, the transaction ID is stored here
+  * Error Message
+    * If error, the complete error message from the gateway is stored here
+
+A typical usage would be to have a decision resource in the screenflow after the processing  is attempted to determine if it was successful or not.
+
+* If successful, a typical post process would be to display the transaction ID on a screen element, and have the flow continue by creating payment records on a custom object for you to record the payment. You can create these records, if desired, on any object you’d like by using the standard Flow Create Records element. We recommend storing a lookup to the gateway log record with the transaction id, date, and payment amount, among other fields.
+* If there is an error, you would likely want to display the error message to the user on a screen component.
+  * In the Sample screenflow, if the processing errored, the original credit card input screen is viewed again, with the error message displayed on top. But you are able to display this error message anywhere you’d like.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXd-WyLBxH3TW1SoztsEuBKLXlmjYwPXnw4enJmP228qUagjx9SSGLUAK8NV4hrnEcRRvsYinJRQL6LASrQFg62vOzJxrbXXAo7Y_pDar6JskBnsBABG3t-DdrKGD5Wp-fJR_w_mSHhP-F2Pb1JdgoVg6UfJ?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+#### Gateway Logs object
+
+* In AppLauncher select Gateway Logs
+* This object Displays a record of all the transactions that have occurred during credit card processing.&#x20;
+* If you click on the individual transactions, it gives you information about each transaction.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXf2hNtaxzdXWoenfMbcXDmpTtAzHdF2GasvSXkTFNc72haiIE1PRZlfbsP7ClUVSG_YwDlMwBR-IYKdBoIaOUMsqIwFjnDqYysH9N7HZvvdLDZApWzSsGUA4QwtWCOyoy6ZgjXYB6b_0mShjbMHy9uoEkes?key=nVhw3k0RX23fjK_8gjj7KA" alt=""><figcaption></figcaption></figure>
+
+
+# Licensing
+
+1. Navigate to the Paytram Plus app and select the Paytram Settings tab.
+2. Click Run to run the license check.
+
+If the license is found, proceed to [creating Named Credentials](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/accept-blue). If the license is not found, please contact us at <help@paytram.io>
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXemFcwB3DyV9CewLTu1sQ7qq65Et6ZSFvsEmu3oaqTIWAt9I8bkCy8t57azKSpd2hjLBQMe73o6igE87dLSeMi8sRQ3w3baWMRiVjKN3kYI4Sm-8aj6jA7btZGTTCwbIPKAI2i6q5YnmDrT317jk3Y?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+
+# Accept Blue
+
+In this step you will first create two **External credentials**, use a special Paytram **Flow** to convert your API key and PIN into a special encoded format for use with Paytram, and finally create two Named credentials.
+
+{% hint style="warning" %}
+Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.
+{% endhint %}
+
+## Retrieve or create your API keys from the Gateway
+
+You will need 2 keys. Copy these to a separate document so you can reference them in a later step.
+
+* A Tokenization Key (you will use this key as is)
+* An API Key and Pin number (you will convert this key/pin to an encoded format in the next step)
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FbaWOQ87bmA3CJXB9nRlJ%2Fimage.png?alt=media&amp;token=216d211f-5ed3-4cea-8872-6a02cbaa9735" alt=""><figcaption><p>When creating Key, choose from Tokenzation or API key types</p></figcaption></figure>
+
+### Convert your API Key and Pin to an encoded format
+
+1. Go to App Launcher > Paytram Accept Blue Settings
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FlEXyl6yLB7UHtjzfKBgJ%2FSCR-20250115-n7k-2.png?alt=media&amp;token=f138decb-89d4-4c9e-a29c-be319a532da9" alt=""><figcaption></figcaption></figure>
+
+2. Enter your Accept Blue API key and PIN number (Pin is required) and click Generate.\
+   You can get these values on the Accept Blue Gateway > Control Panel > Source Management
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FOTGDXRVomDyBlGYFaMJO%2FSCR-20250115-n7f.png?alt=media&amp;token=ffa1be54-b082-4f2b-a7ed-06b6dded59f7" alt=""><figcaption></figcaption></figure>
+
+2. Copy the generated encoded string (staring with the word "Basic") to your clipboad for use in the next step. You will use this value in Paytram, not the original API key/pin<br>
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FHpGCFr3sVHJDUlxv1IFy%2FSCR-20250115-n9z.png?alt=media&amp;token=1accd1cc-8be6-493b-9835-ea7602626421" alt=""><figcaption></figcaption></figure>
+
+### External Credentials
+
+To create the first credential:
+
+1. Navigate to Setup > Named Credentials.
+2. Click the External Credentials tab.<br>
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXds5FqzremCoHZRPGB1r8j_swNB1HlPLgOwSO4RejlR61qseZEBfxEW-cWXme-z9B9iVdGCUY8Av0-xEOpfs77Ahu3-S8Dpd56uXPisogGGndFucszEzx2_A3XlgltRyuS5dZ_q9QX_Tue52R4S-XE?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click New.
+4. Enter the following values:
+5. Label and Name: noauth
+6. Authentication Protocol: No Authentication
+7. Click Save.&#x20;
+8. In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.\
+   \
+   Add the following values:
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdczYbDh1qKpoPTuGEG-lzdVkvK4QpyZeU8fwmoJ9_wuiskN9JFwQwEr0d-haaxdvbE8DYIW4lNoRN8g2dJ6Kv1kTZoajFzM1MOGmANknPr4-5NWxM1cdOK_tn8t5NGyKeUTf2LMCAx0TjoTrbCDQY?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+9. Parameter name: blank
+10. Sequence Number: 1
+11. Click Save.<br>
+
+**Navigate back to the External Credential tab to create the second External credential.**&#x20;
+
+1. Click New.
+2. Enter the following values:
+3. 1. Label and Name: AcceptBlueExternal
+   2. Authentication Protocol: Custom
+4. Click Save.&#x20;
+5. In the newly created credential, scroll down to locate the Principals section and click New to create a new Principal. Add the following values:
+6. 1. Parameter name: keys
+   2. Sequence Number: 1
+7. Click Add to add an Authentication Parameter. Add the following values:
+   1. Name: token
+   2. Value:  (Paste the value you copied earlier of the Tokenization Key)\ <br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeT_Xurw_vb1xY4X1s4R89D2y_f6sKWPQsrcJzZYTPKXUYX1A_uCQKlz6a8072Pby_GeGyc-QfefqwfyVfwmpufUvPlwYrF213KQfqVZDHGiUj1KFHHN37yyMYf2RlCOTQ3RFLJC3DSa3o6HBn4ATE?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+8. Click Save.
+
+### Named Credentials<br>
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘AcceptBlue’.
+   2. URL field:
+      1. Depends on whether you are accessing the Production Enviroment of the Gateway, or the Sandbox enviroment:
+         1. Production: <https://api.accept.blue/api/v2>
+         2. Sandbox: <https://api.develop.accept.blue/api/v2>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘noauth’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeV8D1qw10SCltHdptHLZ1mbB398zPtqrKBOxoFv8KqKMTppIRP-QuJJIu7DrLLAqdubpsBgQzaoZCLEwh9jOFcqF_N97iSSYafk5zV6gKEjFXO1ECc69gX8S0K4bHjeXr3r-2Ys158eLVepvblv6c?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+4. In the newly created record, scroll down to the Custom Headers section and click New.\
+   \
+   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdPMWcmA9lJ9eWwpiJCOuXGw-zGhlHisxIPVk8haHqpT7gYNtH2XDW_tiWhWdWBA1bAvMUjTMHch-DFv9W3WLCCDzLG5ev2Pb_3tPKTjObCCsRnBPaRfh3zGAtSO0JRjxdwNcvE-UdHaeLprRcXVD4?key=esorVVMR3D62PAiYn8TVv7VL)<br>
+5. Complete the following field values:
+6. 1. Name: Authorization
+   2. Value: paste the ‘Basic’ character string that you copied earlier from the Token Generator Flow.
+   3. Sequence Number: 1
+7. Click Save.
+
+#### Now create the second Named credential.&#x20;
+
+From the Named Credentials tab:
+
+1. Click New and complete the following fields:
+2. 1. Label and Name: ‘AcceptBluePaytram’
+   2. URL: <https://gateway.paytram.io>
+   3. Enable for Callouts: true
+   4. For the External Credential, select the ‘AcceptBlueExternal’ external credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.\
+      \
+      ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXeCt-vBSh6_wQ_EEujmW-zPV50TOfRP3ZzNZ_9hh3OIZgV-vhsQaPogZySBUV05D4cFOL0U5npgLk9pr0Z1cr0Xemwvj9-6XDQmYHspwvqMBU1gKiECvZbND0_NCRmS41B6fwn454J3xrrFyywAiUo?key=esorVVMR3D62PAiYn8TVv7VL)\ <br>
+
+Click Save.
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# Authorize.net
+
+Retrieve or create your API keys from the Gateway
+
+You will need your API Key and your Transaction ID. You can create/retrevie those on the Authorize.net Portal > Account > API Credentials and Keys
+
+&#x20;Copy these to a separate document so you can reference them in a later step/
+
+### External Credentials
+
+To create the first credential:
+
+1. Navigate to Setup > Named Credentials.
+2. Click the External Credentials tab.<br>
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXds5FqzremCoHZRPGB1r8j_swNB1HlPLgOwSO4RejlR61qseZEBfxEW-cWXme-z9B9iVdGCUY8Av0-xEOpfs77Ahu3-S8Dpd56uXPisogGGndFucszEzx2_A3XlgltRyuS5dZ_q9QX_Tue52R4S-XE?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click New.
+4. Enter the following values:
+5. Label and Name: AuthorizeExternal
+6. Authentication Protocol: Custom
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2Fsd3jiJrhAoAnaIQCq9dh%2FSCR-20250116-mvj-2.png?alt=media&amp;token=f02e67a4-ec8a-49e8-a8af-cc48a33db7f9" alt=""><figcaption></figcaption></figure>
+
+1. Click Save.&#x20;
+2. In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.\
+   \
+   Add the following values:
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdczYbDh1qKpoPTuGEG-lzdVkvK4QpyZeU8fwmoJ9_wuiskN9JFwQwEr0d-haaxdvbE8DYIW4lNoRN8g2dJ6Kv1kTZoajFzM1MOGmANknPr4-5NWxM1cdOK_tn8t5NGyKeUTf2LMCAx0TjoTrbCDQY?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Parameter name: keys
+4. Sequence Number:
+
+* Click Add to add an Authentication Parameter. Add the following values:
+  1. Name: name
+  2. Value:  Your Authorize.net API Key<br>
+* Click Add again to add a second Authentication Parameter. Add the following values:
+  1. Name: transactionKey
+  2. Value:  Your Authorize.net Transaction Key \ <br>
+
+     <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FpkjyiejtPMAAe5tANbux%2Fimage.png?alt=media&amp;token=60bff99c-e3cc-407f-8e9c-721107cf9894" alt=""><figcaption></figcaption></figure>
+* Click Save.
+
+### Named Credentials
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘authorize’.
+   2. URL field:
+      1. Depends on whether you are accessing the Production Environment of the Gateway, or the Sandbox environment:
+         1. Production: <https://api.authorize.net/xml/v1/request.api>
+         2. Sandbox: <https://apitest.authorize.net/xml/v1/request.api>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘authorizeExternal’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+      <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FmlFbkgESqVFOAgo4Qeuk%2Fimage.png?alt=media&amp;token=b0f1cdf5-3e40-42db-b7ec-7a500d6016b6" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+4. In the newly created record, scroll down to the Custom Headers section and click New.
+5. Complete the following field values:
+6.
+
+```
+1. Name: Content-Type
+```
+
+```
+2. Value: application/json
+3. Sequence Number: 1
+
+<figure><img src="/files/BQoq6TaXRJrtwHvL5kBy" alt=""><figcaption></figcaption></figure>
+```
+
+7\. Click Save.
+
+#### Now create the second Named credential.&#x20;
+
+From the Named Credentials tab:
+
+1. Click New and complete the following fields:
+2. 1. Label and Name: ‘authorizePaytram’
+   2. URL: <https://gateway.paytram.io>
+   3. Enable for Callouts: true
+   4. For the External Credential, select the ‘AuthorizeExternal’ external credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.\ <br>
+
+      <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2F7gYqtU3roCih71odR0dc%2Fimage.png?alt=media&amp;token=63ddd94c-df81-4f42-b253-6d920a420cbf" alt=""><figcaption></figcaption></figure>
+
+Click Save.<br>
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# Cardknox
+
+In this step you will  create one **External credentials**, and  create three Named credentials.
+
+{% hint style="warning" %}
+Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.
+{% endhint %}
+
+## Retrieve or create your API keys from the Gateway
+
+You will need 2 keys. Copy these to a separate document so you can reference them in a later step.
+
+* An Ifields Key Key (you will use this key as is)
+* An API Key
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2Fx7u0KTsRNn6HPZcUwN0U%2FSCR-20250116-eut-2.png?alt=media&amp;token=e0faa7d6-892c-4e02-ac2a-7dfb81c93b83" alt=""><figcaption></figcaption></figure>
+
+### External Credentials
+
+To create the first credential:
+
+1. Navigate to Setup > Named Credentials.
+2. Click the External Credentials tab.
+3. Click New.
+4. Enter the following values:
+5. Label and Name: cardknoxExternal
+6. Authentication Protocol: Custom
+7. Click Save.&#x20;
+8. In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.<br>
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FiAp3Awa1JgyHTMGbjrUQ%2FSCR-20250116-ew9-2.png?alt=media&amp;token=6ad7e91d-ac19-4a7e-ac62-3e7c5d697eb9" alt=""><figcaption></figcaption></figure>
+
+Add the following values:
+
+1. Parameter name: keys
+2. Sequence Number: 1
+3. Add New Authentication Parameter
+   1. Name: ifields
+   2. Value:  your ifield API key
+4. Add a second New Parameter
+
+   1. Name: key
+   2. value: your API key
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FVPk7L19z37PEDY9dBvwh%2Fimage.png?alt=media&amp;token=993b598b-78dc-4153-9b03-a965ec551480" alt=""><figcaption></figcaption></figure>
+5. Click Save.<br>
+
+### Named Credentials
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘cardknoxPaytram’.
+   2. URL field: <https://gateway.paytram.io/>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘cardknoxExternal’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+      <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2Fk0lXb2fqp45BB1qlGKPD%2Fimage.png?alt=media&amp;token=7f9dc6aa-b729-4e33-9fb2-c6b04d3e07af" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+
+#### Now create the second Named credential.&#x20;
+
+1. Click New and complete the following field values:
+2.
+
+```
+1. Label and Name: ‘cardknoxV2’.
+```
+
+```
+2. URL field: https://api.cardknox.com/v2
+3. Enabled for Callouts: true.
+4. For the External Credential, select the ‘cardknoxExternal’ credential you previously created.
+5. Select all Callout Options.
+6. Allowed Namespaces for Callouts: ‘paytram’.
+
+<br>
+
+<figure><img src="/files/xvz8l2vdphCfViQwG7Oh" alt=""><figcaption></figcaption></figure>
+```
+
+3\. Click Save.&#x20;
+
+#### Now create the third Named credential.&#x20;
+
+1. Click New and complete the following field values:
+2.
+
+```
+1. Label and Name: ‘cardknoxV1’.
+```
+
+```
+2. URL field: https://x1.cardknox.com/
+3. Enabled for Callouts: true.
+4. For the External Credential, select the ‘cardknoxExternal’ credential you previously created.
+5. Select all Callout Options.
+6. Allowed Namespaces for Callouts: ‘paytram’.
+
+<br>
+
+<figure><img src="/files/S8cz6BsRp7G4oY1vk9RS" alt=""><figcaption></figcaption></figure>
+```
+
+3\. Click Save.&#x20;
+
+## Adjust Session Settings
+
+Navigate to Setup > Session Settings and ensure the the 'Use Lightning Web Security for Lighning web components and Aura components' is checked. Click Save.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfLHSYbobZZH-HkzQtARXznv6Isih6SHXp3TA-L83HcxrcZJb3lcyMuOzDA5NMDT13o0TLOAA-B6Er-dpOPxwEfs_jWT8AQkSwJFdEkjGx0Zwcsv5hd8eNGDkl-5Y6JUmKYB62bQ1-NasQ9tSfG9SRAlRqq?key=rwnBD_Kw1Bk1n8yZFuCJcQ" alt=""><figcaption></figcaption></figure>
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# Stripe
+
+In this step you will  create two **External credentials**, and  create two Named credentials.
+
+{% hint style="warning" %}
+Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.
+{% endhint %}
+
+## Retrieve or create your API keys from the Gateway
+
+You will need your publishable and secret keys from Stripe. You can find it on <https://dashboard.stripe.com/developers> in the API tab. Copy these to a separate document so you can reference them in a later step.
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FfuVOms85L8mDqcJpwbvX%2FSCR-20250116-jfv-2.png?alt=media&amp;token=168b38b9-94ca-4a5b-ae92-3e87e0e47ddb" alt=""><figcaption></figcaption></figure>
+
+### External Credentials
+
+To create the credential:
+
+1. Navigate to Setup > Named Credentials.
+2. Click the External Credentials tab.
+3. Click New.
+4. Enter the following values:
+5. Label and Name: noauth
+6. Authentication Protocol: No Authentication
+7. Click Save.&#x20;
+8. In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.<br>
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FiAp3Awa1JgyHTMGbjrUQ%2FSCR-20250116-ew9-2.png?alt=media&amp;token=6ad7e91d-ac19-4a7e-ac62-3e7c5d697eb9" alt=""><figcaption></figcaption></figure>
+
+Add the following values:
+
+1. Parameter name: noauth
+2. Sequence Number: 1
+3. Click Save
+
+### Create a second External credential
+
+1. Click New.
+2. Enter the following values:
+3. Label and Name: stripeExternal
+4. Authentication Protocol: Custom
+5. Click Save.&#x20;
+6. In the credential record, scroll down to locate the Principals section and click New to create a new Principal record.<br>
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FiAp3Awa1JgyHTMGbjrUQ%2FSCR-20250116-ew9-2.png?alt=media&amp;token=6ad7e91d-ac19-4a7e-ac62-3e7c5d697eb9" alt=""><figcaption></figcaption></figure>
+
+Add the following values:
+
+1. Parameter name: keys
+2. Sequence Number: 1
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdczYbDh1qKpoPTuGEG-lzdVkvK4QpyZeU8fwmoJ9_wuiskN9JFwQwEr0d-haaxdvbE8DYIW4lNoRN8g2dJ6Kv1kTZoajFzM1MOGmANknPr4-5NWxM1cdOK_tn8t5NGyKeUTf2LMCAx0TjoTrbCDQY?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+Under the Authentication Parameters section, Click Add to add a Parameter
+
+* Parameter name: publishableKey
+* Value: Your Publishable Key
+
+Click Add again to add a 2nd Paramater
+
+* Parameter name: secretKey
+* Value: Your Secret Key
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2F6dBFTkyDRLwVaKt6XXPq%2Fimage.png?alt=media&amp;token=38571446-2d61-453c-a6e8-ae43266d908d" alt=""><figcaption></figcaption></figure>
+
+Click **Save**
+
+### Named Credentials
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘stripe’.
+   2. URL field: <https://api.stripe.com/v1/>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘noauth’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+      <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FG3kusgBenXHpG1Qie5Yd%2Fimage.png?alt=media&amp;token=8c64a517-7b10-4911-a1d4-94e756e5a50c" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+
+### Add a Custom Header
+
+1. Click New
+2. Name= Authorization
+3. Value= Bearer {your secret key (same as above)}
+4. Sequence Number 1
+5. Click Save
+
+#### Now create the second Named credential.&#x20;
+
+From the Named Credentials tab:
+
+1. Click New and complete the following fields:
+2.
+
+```
+1. Label and Name: ‘stripePaytram’
+```
+
+```
+2. URL: https://gateway.paytram.io
+3. Enable for Callouts: true
+4. For the External Credential, select the ‘stripeExternal’ external credential you previously created.
+5. Select all Callout Options.
+6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+<figure><img src="/files/xWotNcIGcVtCcZvwHEHR" alt=""><figcaption></figcaption></figure>
+```
+
+Click **Save**.
+
+## Session Settings
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FczxKVWaueZtoMlZxISH1%2FSCR-20250728-djr-2.png?alt=media&amp;token=89966fcd-a5a5-441e-b6ef-730c55f2e2b0" alt=""><figcaption></figcaption></figure>
+
+Ensure that the the 2 highlighted fields in Session Settings are **NOT CHECKED**
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# USAePay
+
+In this step you will first use a special Paytram **Flow** to convert your API key and PIN into a special encoded format for use with Paytram, create an **External credentials**,  and  create a **Named credential.**
+
+{% hint style="warning" %}
+Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.
+{% endhint %}
+
+## Retrieve or create your API keys from the Gateway
+
+You will need your API Key and Pin Copy these to a separate document so you can reference them in a later step.
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2F8x3bQ33cN0DOgiTU4jFZ%2FSCR-20250116-ekn-2.png?alt=media&amp;token=0b196d55-6ccf-4717-930f-03e9efed1871" alt=""><figcaption></figcaption></figure>
+
+### Convert your API Key and Pin to an encoded format
+
+1. Go to App Launcher > Paytram UsaEpay Settings
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FZEDjpcPvVye0v5hUI3aZ%2Fimage.png?alt=media&amp;token=e3b07c12-94d3-42cd-a6f8-06ea10e59f54" alt=""><figcaption></figcaption></figure>
+
+1. Enter your Usaepay API key and PIN number (Pin is required) and click Generate.\
+   You can get these values in Usaepay portal > Settings > API Keys
+2. Copy the generated encoded string (staring with the word "Basic") to your clipboard for use in the next step. You will use this value in Paytram, not the original API key/pin<br>
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FHpGCFr3sVHJDUlxv1IFy%2FSCR-20250115-n9z.png?alt=media&amp;token=1accd1cc-8be6-493b-9835-ea7602626421" alt=""><figcaption></figcaption></figure>
+
+### External Credentials
+
+**Navigate  to the External Credential tab.**
+
+1. Click New.
+2. Enter the following values:
+3. 1. Label and Name: usaepayExternal
+   2. Authentication Protocol: No Authentication
+4. Click Save.&#x20;
+
+### Named Credentials<br>
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘usaepay’.
+   2. URL field:
+      1. Depends on whether you are accessing the Production Enviroment of the Gateway, or the Sandbox enviroment:
+         1. Production: <https://usaepay.com/api/v2/>
+         2. Sandbox: <https://sandbox.usaepay.com/api/v2/>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘usaepayExternal’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘paytram’.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeV8D1qw10SCltHdptHLZ1mbB398zPtqrKBOxoFv8KqKMTppIRP-QuJJIu7DrLLAqdubpsBgQzaoZCLEwh9jOFcqF_N97iSSYafk5zV6gKEjFXO1ECc69gX8S0K4bHjeXr3r-2Ys158eLVepvblv6c?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+4. In the newly created record, scroll down to the Custom Headers section and click New.\
+   \
+   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdPMWcmA9lJ9eWwpiJCOuXGw-zGhlHisxIPVk8haHqpT7gYNtH2XDW_tiWhWdWBA1bAvMUjTMHch-DFv9W3WLCCDzLG5ev2Pb_3tPKTjObCCsRnBPaRfh3zGAtSO0JRjxdwNcvE-UdHaeLprRcXVD4?key=esorVVMR3D62PAiYn8TVv7VL)<br>
+5. Complete the following field values:
+6. 1. Name: Authorization
+   2. Value: paste the ‘Basic’ character string that you copied earlier from the Token Generator Flow.
+   3. Sequence Number: 1
+7. Click Save.
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# NMI
+
+In this step you will first use a special Paytram **Flow** to convert your API key and PIN into a special encoded format for use with Paytram, create an **External credentials**,  and  create a **Named credential.**
+
+{% hint style="warning" %}
+Important: When creating your credentials, use the exact spelling and capitalization indicated and follow the credential creation and Flow run in order.
+{% endhint %}
+
+## Retrieve or create your API keys from the Gateway
+
+You will need&#x20;
+
+• an API&#x20;
+
+• a separate tokenization key \
+\
+copy these these to a separate document so you can reference them in a later step.
+
+### External Credentials
+
+**Navigate  to the External Credential tab.**
+
+1. Click **New**.
+2. Enter the following values:
+3. 1. Label and Name: **nmiExternal**
+   2. sequence number = **1**&#x20;
+   3. Authentication Protocol: **Custom**
+4. Create a new **Principal** for this external credential
+   1. Parameter name = **keys**
+   2. Add 2 parameters
+      1. &#x20;**apiKey** = your NMI api key
+      2. **tokenizationKey** = your NMI tokenization key
+5. Click Save.&#x20;
+
+### Named Credentials<br>
+
+From Setup, navigate to Named Credentials.&#x20;
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘**usaepay**’.
+   2. URL field:
+      1. Depends on whether you are accessing the Production Enviroment of the Gateway, or the Sandbox enviroment:
+         1. Production: <https://secure.nmi.com/api/v5/>
+         2. Sandbox: <https://sandbox.nmi.com/api/v5/>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘nmiExternal’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘**paytram**’.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeV8D1qw10SCltHdptHLZ1mbB398zPtqrKBOxoFv8KqKMTppIRP-QuJJIu7DrLLAqdubpsBgQzaoZCLEwh9jOFcqF_N97iSSYafk5zV6gKEjFXO1ECc69gX8S0K4bHjeXr3r-2Ys158eLVepvblv6c?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+4. In the newly created Named credential record, scroll down to the Custom Headers section and click New.<br>
+5. Complete the following field values:
+6. 1. Name: <sup>**Authorization**</sup>
+   2. Value: Paste the following **{!$Credential.nmiExternal.apiKey}**
+   3. Sequence Number: 1
+7. Click Save.
+
+Create a 2nd named credential
+
+In the Named Credentials tab:
+
+1. Click New and complete the following field values:
+2. 1. Label and Name: ‘nmiPaytram’.
+   2. URL field = <https://gateway.paytram.io/>
+   3. Enabled for Callouts: true.
+   4. For the External Credential, select the ‘nmiExternal’ credential you previously created.
+   5. Select all Callout Options.
+   6. Allowed Namespaces for Callouts: ‘**paytram**’.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeV8D1qw10SCltHdptHLZ1mbB398zPtqrKBOxoFv8KqKMTppIRP-QuJJIu7DrLLAqdubpsBgQzaoZCLEwh9jOFcqF_N97iSSYafk5zV6gKEjFXO1ECc69gX8S0K4bHjeXr3r-2Ys158eLVepvblv6c?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Click Save.&#x20;
+
+## Permissions
+
+Continue to set [permissions](https://fast-track-digital.gitbook.io/paytram-documentation/initial-setup/permissions-all-gateways)&#x20;
+
+
+# Permissions (All Gateways)
+
+1. Assign the **Paytram**, **Paytram Plus**, and **Paytram {Gateway Name}** permission sets to all users who will use the Paytram components to make payments, refunds etc.
+2. Assign the **Enabled External Credential Principal Access** permissions for all External Credentials to the Paytram Plus permissions set, or set it directly on the profiles that will be using Paytram.
+
+<br>
+
+
+# Read this First!
+
+## Usage Fundamentals
+
+Paytram is used exclusively with Salesforce Screen Flows, so you must have Salesforce Flow skills in order to use Paytram. There are no preconfigured components provided to create payment forms. Instead, you will create payments by creating your own Screen Flows, with your own fields, which can be launched from a record, a Lightning page, or as a scheduled flow\.This ensures that Paytram can work with all versions of Salesforce and with your desired workflow.
+
+### Paytram Components include:
+
+* Custom components for use in Screen Flows, consisting of:
+  * A secure credit card field component.
+  * A Paytram Process Card button to be used in Screen Flows instead of the default Flow ‘Next’’ button.
+  * Flows (utilized as Subflows) that perform the actual process of making payments, saving cards, voiding payments, and issuing refunds.
+
+## Planning your Screen Flows
+
+When creating your own Screen Flows to use with Paytram, you will always need to include some key data to pass to the Payram Subflow Components. The following table summarizes the most important data points to be mindful of as you set out to design a Screen Flow.&#x20;
+
+<br>
+
+| Desired Action:                                          | Data Needed to map to Paytram Components:                                                                                                                                      | Most Likely Next Steps in your Screen Flow:                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| <p>Charge a new card</p><p>Or Authorize a new Charge</p> | <ul><li>The Amount to charge/authorize</li><li>Tokenized credit card number</li><li>Named Credential</li><li>External Credential</li><li>Paytram External Credential</li></ul> | Create a record in Salesforce that represents the charge/authorization  that was made (e.g., a Payment record) |
+| Void a charge                                            | <ul><li>Transaction ID of the charge you want to void</li><li>Named Credential</li></ul>                                                                                       | Update the Payment record to indicate that it was voided.                                                      |
+| Refund a charge                                          | <ul><li>Transaction ID of the charge you want to refund</li><li>Amount to refund</li><li>Named Credential</li></ul>                                                            | Create a new record that represents the refunded amount (e.g., a negative payment record).                     |
+| Save a card securely                                     | <ul><li>Tokenized credit card number</li><li>Named Credential</li><li>External Credential</li><li>Paytram External Credential</li></ul>                                        | Create a record in Salesforce that represents the saved card (eg a Payment Method record).                     |
+| Charge a saved card                                      | <ul><li>Named Credential</li><li>Customer Profile ID of the customer you’d like to charge</li><li>Payment Profile ID of the card you’d like to charge</li></ul>                | Create a record in Salesforce that represents the charge/authorization  that was made (e.g., a Payment record) |
+| Creating recurring payments                              | <ul><li>Past dated records to reflect the date to charge, OR</li><li>A record with a day of month to charge</li><li>A related payment method to use for the charge</li></ul>   | <p><br></p>                                                                                                    |
+
+## This documentation explains the principals
+
+The following instructions demonstrate how to perform each type of process (e.g., Charge, Void, Refund etc) separately. You can choose to follow these instructions or to use them as inspiration to create your own Screen Flows and then combine them into a single Flow. Depending on your use case, you can create a Flow to process a payment and another Flow to save a card for future use. Or you may want to give the user options to do both within a single Flow. Apply the illustrated techniques to build your Flows to suit your unique needs and workflows. Similarly for voids and refunds, you can design a single Screen Flow that has the option to void or refund, with a decision that sets the parameters correctly depending on the user's choice at runtime.
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+<br>
+
+
+# Making a Credit Card Charge
+
+## How to Make a Simple Charge
+
+### Required Data
+
+| Data you will need to make a Simple Charge | Where to get this data from                                                                                                                                                      |                                                                                                                                                                     |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Amount to charge                       | A screenflow field or data stored in a record.                                                                                                                                   | <p><br></p>                                                                                                                                                         |
+| Tokenized credit card number               | Output from the Paytram Credit Card Input custom Flow component                                                                                                                  | The raw credit card info is entered into a special protected field and traded for a secure token. This token is used to process the transaction through Salesforce. |
+| Named Credential                           | API Name of the Credential you created with the Configuration steps above. Note: Cardknox has 2 named credentials. Some processes require specifying one of them, and some both. | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts                                                               |
+| <p>External Credential</p><p><br></p>      | API Name of the Credential you created with the Configuration steps above.                                                                                                       | This will usually be constant on all Flows you create to use with Paytram                                                                                           |
+| Paytram External Credential                | API Name of the Credential you created with the Configuration steps above.                                                                                                       | This will usually be constant on all Flows you create to use with Paytram                                                                                           |
+
+### &#x20;Logical next steps to do in your Screenflow
+
+| If the transaction was successful                                                               | If the transaction failed       |
+| ----------------------------------------------------------------------------------------------- | ------------------------------- |
+| Create a record in Salesforce that represents the charge that was made (e.g., a Payment record) | Show the error message response |
+
+\
+Create your Flow
+----------------
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+{% hint style="warning" %}
+For Stripe Users: Due to technical limitations, we cannot charge a card without saving it first. See the below sections on saving cards. You can then charge the saved card. If desired, you can delete the saved card each time post transaction.
+{% endhint %}
+
+Start by creating a new Screen Flow. Collect the required data for the charge, either from record data, or screen input fields.
+
+Below is a sample Flow that illustrates getting an Opportunity record (which has an Amount field that can be used as the Amount to Charge), and displaying a screen with user inputs for the credit card number. This screen can also contain additional, optional info like Billing Name and Address, if desired, or a currency field to enter the Amount to Charge manually. The Paytram Charge Card Subflow is mapped with data, and will return a response with a success or error message. If successful, a payment record is created. If not, an error message is displayed on the Flow Screen.<br>
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXf8a1HuBly97tk-OGjnWpqcjn4SVl-KBjPFbnidf8LnHoqZpTQfTbupT7iMMEQxX56BJIF5LZbCrlKz5YsOSwQG_0PsUdVlRi3VbmCYAQzlvGHNI_ucYEUhOX6Ohe0HNcgy0BcwKLz6fzU23xSrH5A?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+{% hint style="info" %}
+Tip: You may want to add additional fields in your payment form such as Name, address, email, etc. You can add fields for that data and prefill the fields from a related Contact or Account record.
+{% endhint %}
+
+You will need to add two of the custom Paytram components to this Screen Flow. These components are found in the Custom Components section of the Flow components area (the left side of every Flow Screen page).&#x20;
+
+The **Credit Card Input** (prefixed with the name of the gateway) component displays the secure credit card, expiration, and CVV fields on the page. These fields will not display on the Screen Flow builder canvas, but will display in debug or when the Flow runs. This component  trades the raw credit card information with a secure token, which is used in the next step in the Flow to make the actual charge.
+
+{% hint style="danger" %}
+Make sure you are using the correct Credit Card input component. It is called "**{Gateway name} Credit Card Input**". Do not use the "**Secure Credit Card Input**" component.  That one is used for Paytram free only.
+{% endhint %}
+
+{% tabs %}
+{% tab title="Most Gateways" %}
+Follow the below directions regarding the **Paytram Process Card Button**
+{% endtab %}
+
+{% tab title="NMI" %}
+~~You will be using the regular flow Next but~~tons, you can skip the **Paytram Process Card Button** instructions (1-5 below) and continue with the **Credit Card Input** instructions.
+
+Ignore references for the **Paytram Process Card Button** on all card input instructions
+{% endtab %}
+{% endtabs %}
+
+The **Paytram Process Card Button** component is used in place of the default ‘Next’ or ‘Make Charge’ button so you will likely want to place it on the bottom of the screen. This button is responsible for securely trading the raw credit card information for the secure token, and then navigating to the next step of the Flow.
+
+1. Add both components to your Screen Flow.
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXe7P3CHB4dQ1PyY3U-0TJReBaxZWdtGUsxZbDcdRLBNFX_gwaiSGEh6q0p72tga47I4wYierjN6LVHGr_sZloutVDlfNyIBNZutkJB6ww1eG6GC3yjsrO-yYS-OFsAURT-8dM5oKxVTHvD7O_2s9w?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+2. You must configure the **Paytram Process Card Button** component first.
+3. The API Name is your choice. This example uses ‘**processbtn**’.
+4. The Label will be the text of the button. For example, ‘**Process Card**’, ‘**Next**’, or ‘**Make Charge**’ are suitable labels, but you can enter any term appropriate to your use case.
+5. Navigate on Click checkbox: This is almost always set to **True** (GlobalConstant.True). It sets the behavior of the Flow to move to the next Flow Component when clicked.<br>
+
+Next, configure the **Credit Card Input** component.
+
+1. The API Name is your choice. In this example, the API Name is ‘**credit\_card\_fields**’. Keep note of the name as you will need it for the next step in your Flow.
+2. External Named Credential: Example ‘**AcceptBlueExternal**’, ‘**AuthorizenetExternal**’, or '**stripeExternal**' (<mark style="color:red;">**Important**</mark>: Use the exact API **Name**, not the Label.) Refer to the Configuration section above if you are unsure about the correct name.
+3. Named Credential Paytram: Example ‘**AcceptBluePaytram**’ or ‘**AuthorizenetPaytram**’ or '**stripePaytram**' (Important: Use the exact API Name, not the Label.) Refer to the Configuration section above if you are unsure about the correct name.
+4. Action: The process card button component.‘Action’. The first part of this will be the API name of the Process Card Button component lat you named earlier. For example, ‘**processbtn.action**’.
+5. Label: Credit Card field label (Optional)
+6. Using Sandbox: **True** or **False** depending on whether you are using a Sandbox.\
+   \
+   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfUAxeySRt0sBWErCYl_VqaHITlAl9prbsEx4ovTvdKudXfkgTjAmskENEBE8eJ3knDbT13sHGWvfyjNfAJktHcLGJZgVTMeh4hkZ8E9-HOBXr9WMrnwtqecUdGo5SunuyU10y_BYMyY6nIWzVJ1P0?key=esorVVMR3D62PAiYn8TVv7VL)<br>
+7. Because you will use the **Paytram Process Card Button** instead of the standard ‘Next’ or ‘Finish’ button, configure the **Flow Footer** to hide the standard button.
+8. Once you have completed the fields, click **Done**.
+
+{% hint style="info" %}
+Tip: You may want to store the values used for credentials as Flow Variables or Constants so they can be reused in future components in this Flow. This is valuable for complex flows that handle many scenarios.
+{% endhint %}
+
+### Transacting the charge
+
+To transact the credit card charge, you will next configure the **Charge Card/ACH** subflow and map its fields.  *Note: The actual name of the subflow is prefixed with the gateway name- so you will see something like '**Paytram - Accept Blue - Charge Card/ACH**')*
+
+1. Add the **Charge Card/ACH** Subflow to your Flow canvas below your Screen Flow element. Map the Output fields as follows:
+2. **CC\_CreditCardToken**: This is the output token of the Credit Card Input component you configured in the previous step. In this example, the API name is ‘credit\_card\_fields’, therefore the path is All Resources > creditcardscreen > credit\_card\_fields > Credit Card Token.\ <br>
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdkzx-Z2DoKsRzcEulJNjTex6setbJmrPo2zTUG3RWvvkAJ_reHfUUxKh0w7n4Evnmb_jKxm5417Mz5urgSlhWZvFtDcFqB7HfeKgrhimki_VTKKZd8Bb374gOx0xTjr1zJ1dSoUuY8YsKpIsqddHE?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. **Info\_Amount**: This maps the value for the amount you want to charge. This may be sourced from a previous step in the screenflow or directly from a record, depending on how you designed the Flow.
+4. **Info\_CardorACHorAUTH**: Enter ‘**Card**’ or ‘**ACH**’ or ‘**AUTH**, depending on whether you want to charge a Credit Card, charge an ACH method, or charge (capture) a previously made Credit Card Authorization. *To make an AUTH transaction (Authorize)  instead of a charge (Capture),* [*see here.*](https://fast-track-digital.gitbook.io/paytram-documentation/making-charges/making-a-credit-card-charge/making-a-credit-card-authorization)
+5. **Info\_NamedCredential**: Enter the API name of the Named credential. In this example, ‘**AcceptBlue**’.
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdBLhimzQ4L_J2yieO6u3iVkGTIa4f7amFvG7oLgEUUfk-TATsCM0qnR1KVoLsxm52ajcPviDC_-FxRG6iYzYibqAlA_WR35hh8v0-6kbw-KZLzcykkhvkWwBxBvKr2vJETzpdPlRZpwmPiCBlaIJw?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+6. The other ‘**Info\_**’ fields are self-explanatory and optional.
+
+{% hint style="info" %}
+It is good practice to map the address fields for the AVS match that helps with security and results in lower credit card fees. As needed, you  map name, address, phone, email, etc. to pass those fields to the gateway. As mentioned above, You can source that data from screenflow input fields, or directly from records utilizing the standard Get Records component.
+{% endhint %}
+
+## Handling the Response
+
+When the Flow runs and returns a response from the Gateway, it will contain the following Values.
+
+| Field            | Type    | Notes                                                                                                                              |
+| ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| WasError         | Boolean | True or False if there was and Error processing the transaction                                                                    |
+| ErrorMessage     | Text    | The error message returned from the Gateway                                                                                        |
+| TransactionID    | Text    | If succesful, the transaction ID will appear here.                                                                                 |
+| GatewayLogRecord | Record  | A record created with every call to the gateway (charge, refund, save card, etc), that can be used for auditing and record keeping |
+
+Use these values to update or create records according to your workflow needs.<br>
+
+{% hint style="info" %}
+Tip: You will likely want to add additional functions to the Flow. For example, you might want to add a step to create a Salesforce Payment Record if the payment was successful or you might want to display an Error on a Screen Component if it wasn’t.&#x20;
+
+It is important to store the **Transaction ID** with the payment record, so it can be used in the future for Voids or Refunds. It is good practice to reference the **Gateway Log i**n a lookup field on the payment record as well.
+{% endhint %}
+
+
+# Making a Credit Card Authorization
+
+To Authorize (Hold) but not Capture (Charge) a Charge, use the **Paytram - {Gateway Name} - Authorize Card** Subflow instead of the **Charge Card** subflow. The instructions are exactly the same as the [Making a Credit Card Charge ](https://fast-track-digital.gitbook.io/paytram-documentation/making-charges/making-a-credit-card-charge)instructions, but the result will be a pending transaction, but not a completed one.
+
+While gateway settings vary how long you are able to capture a Authorized charge, typically it can be done for 7-30 days. Contact your gateway or merchant service provider for more details about those limits.
+
+To charge (Capture) the authorized transaction, [refer to these instructions.](https://fast-track-digital.gitbook.io/paytram-documentation/making-charges/making-a-credit-card-charge/capturing-an-existing-authorization)
+
+
+# Capturing an Existing Authorization
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+If you have previously created an Auth only transaction that you want to then charge, you need to pass the ‘Auth\_TransactionId’ field of that transaction to the Charge Card/ACH Subflow.
+
+You do not need to map all the other fields, but you do need to map:
+
+* The Info\_Amount field with the amount to charge, if different than the original Auth Amount.
+* The Info\_CardorACHorAUTH field to **Auth**.
+* Do **not** map the CC-CreditCardToken field
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2F6pzxASz5a7Xmu0vLhbX2%2FSCR-20250120-lk0.png?alt=media&amp;token=42ebc0f5-7c82-442a-bddb-ad3687383db1" alt=""><figcaption></figcaption></figure>
+
+
+# Making an ACH Charge
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+ACH Payments are created similar to the way you create Card payments. However, instead of the **Custom  Credit Card Input** and **Paytram Process Card Button** components, you will add **three** custom text fields to the Flow screen where the payment information is to be entered.\
+You will need to add fields for:
+
+1. Account Number
+2. Routing Number
+3. Checking or Savings choice fields (likely as radio buttons or picklist options).
+
+   1. Note: Some gateways have specific requirements how the Checking and Savings options are used. We have created a  Flow Choice Set that you can use to easily add the Checking/Savings options easily that work for your chosen gateway. Create a new resource with the following values
+      1. Type  = Picklist Choice Set
+      2. API Name = your choice
+      3. Object = Paytram Helper
+      4. Datatype = can be picklist or radio buttons
+      5. Fields - choose Account \_Type\_{your gateway} (eg  Account \_Type\_Accept\_Blue
+   2. This will place a Checking/Savings choice on your page with the correct values already set.
+
+   <figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FqTh1rS8r7JPCpy90LL8S%2Fimage.png?alt=media&amp;token=716d68dc-8fc0-4d26-b8a1-ff794034938b" alt=""><figcaption></figcaption></figure>
+
+Once the 3 fields are on your page they will look something like this
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeMdAFJsRnajedEtTaxj_4XRIN1C6e7AqtEcO-7onfrgHmWD9TP8djlEFyGLCd_aYgk4qKekkt8NF6HI4aYz6s5-f2v7I2wyoq2wHlAxKPdam3AxSV1SqX5lv2aWTDDQNfi8sFCRhWNavgE6pcabf0?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+Map these three fields to the corresponding ‘ACH’ fields in the Charge Card/ACH Subflow.
+
+Set the Info\_CardorACHorAUTH value to ‘ACH’ and **leave the CC\_CreditCardToken blank.**
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfAww5DgydJolibpYnNlaMITdrNxXImBYPJnzVgVpI7cmEHZa5wGpGyVm3tg072tgKbjYgLRcSdReHjJ6KStE7N_PcbMsJYDX1UVc_J0jnmO42FX7fNkHinyO3QWwiyW1w3kLQWVFcEylOLPJmcdfk?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+{% hint style="warning" %}
+Continue to map fields as you would in any scenario to process with ACH. The only differences are:
+
+* You are mapping 3 ACH fields instead of CC\_Creditcardtoken
+* Info\_CardorACHorAuth field should be set to ACH&#x20;
+* For saving a payment method, SaveACH should be set to True.
+  {% endhint %}
+
+
+# Voids
+
+{% hint style="info" %}
+Note: In most gateways, Refunds refer to previously batched transactions. Any amount up to the total charge can be refunded. Voids refer to canceling a charge not yet batched and can only be for the exact amount that was charged. Stripe only allows refunds, not Voids.
+{% endhint %}
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+### &#x20;Required Data
+
+| Data you will need to make Void a payment | Where to get this data from                                                | Notes                                                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| <p>The Transaction ID</p><p><br></p>      | A payment, or the payment gateway log record attached to a payment.        | <p><br></p>                                                                                            |
+| Named Credential                          | API Name of the Credential you created with the Configuration steps above. | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts. |
+
+### Logical next steps in your Screenflow
+
+| If the transaction was successful                                  | If the transaction failed       |
+| ------------------------------------------------------------------ | ------------------------------- |
+| Update the payment record to indicate that the payment was voided. | Show the error message response |
+
+## Voids
+
+To Void a payment, create a Screen Flow using the Void/Refund Transaction Subflow. First you must retrieve the Transaction ID from the record in which it is stored, usually the Payment Record that was created at the time of the transaction. Then, pass that transaction ID to the Void/Refund subflow.
+
+{% hint style="info" %}
+Tip: Although not required, you may want to add a step for the user to confirm the amount or the payment to be voided as we have done in our sample.
+{% endhint %}
+
+1. In your Flow, use the Get Records component to retrieve the payment record ID.
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeBBpTza78iq2uCaXvWc3djqctEfszN3IbxyvfkAeYuYwGU_G73N8t1CConppxolGhhEFHS9YZjA_ZmUc_rvGuihn_3eoYPt5qG0uy9JaDghAs9skV6WTfe7b9xLn5_zJ9CFlLcJE5TlUM6yNGGCvQ?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+2. Add the Void/Refund Transaction Subflow to the canvas.
+3. Map the following fields:
+4. 1. Info\_DoRefund: Toggle **OFF**. This is only used for refunds, not Voids.
+   2. Info\_NamedCredential: Select to include and type ‘AcceptBlue’ or the name of the External Credential to use.
+   3. Info\_TransactionID: Select to include and retrieve the Transaction ID from the Get Records component.
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FaU5GwqfCoPVXDw00WTFk%2Fimage.png?alt=media&amp;token=6297e484-2092-4c88-b1bb-4092e27b3c66" alt=""><figcaption></figcaption></figure>
+
+{% hint style="info" %}
+Tip: You will likely want to add additional functions to the Flow. For example, you might want to add a step to update the Salesforce Payment Record to indicated it was Voided, or perhaps delete it. You may also want to display a confirmation on screen to the user, or might want to display an Error on a Screen Component if it wasn’t.&#x20;
+
+You may also choose to store the transaction ID of the Void transaction as well as the Gateway Log record.&#x20;
+
+**The instructions below demonstrate a common scenario of Voiding a payment record.**
+{% endhint %}
+
+2. Add a Decision element as the next step in your Flow. Use the ‘WasError’ resource in your Decision configuration to determine if the transaction (Void) was successful.<br>
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXegA_8RBYb9N8Pe9USKgXwEVrmD7EMkxXCxx5nB9RTntlJCqsIz6tObeCZCkfREYGYY2j0P6pJNgy7USmxf8uI9i9TEo2R48c_pm0M6m66B3lMZ_NIVStAtYO_fYXvmawraNZN4F3ToSp7YV2fx74E?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Next add the Update Records element to your Flow. You might opt to mark the Payment Record as Void in Salesforce or choose to delete the record. In our example, we have updated the record to mark the payment as Void.\
+   \
+   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcBZXIyMFFYzzprhbsr2WGtCXXtOw3fjM4sfKQac3L-ihSv9gfDmTbLIt9wBnpxj7klvHemLIrZMwRTahYeW9prr6e1AM3gr9zegkGmbqVfIV96woli6bNI1qkjse-qdN0R053HtcTx5gbRZ7PTVw?key=esorVVMR3D62PAiYn8TVv7VL)\
+   \
+   If there was no transaction error, you may also choose to display a successful operation message to the user or to display the error message if the transaction was unsuccessful.
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeav9N0Dvre4i09AkzYx2sLU793UnMLTDxVY8Pk69hb6d996SxGSbaxQ2swmXrbAfb-B0PPi6QQ5NELf1mFws_KPvEPRBDKHLlmc1Xu0oQbpgiPgDI7bnvenBN2xtu1C1j4G8ZTrRnBeVrfltrj6g?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+4. Save the Flow.
+
+When complete, your Flow might look something like this:
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXckNZXY2UxEPQhMPpA5BcXH5G9nc4TGLY1MEBLoICYUfUOXl6usWwnGTxDbbSIKmAPu_Ti9lOj4_0bmy6j4NR8GKWI5xDm1fT2wGUb561ofseEvNhczSjkCKe85ZdD5ODLiNe8yARbt9vJ47w0gGEo?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+<br>
+
+
+# Refunds
+
+{% hint style="info" %}
+Note: In most gateways, Refunds refer to previously batched transactions. Any amount up to the total charge can be refunded. Voids refer to canceling a charge not yet batched and can only be for the exact amount that was charged. Stripe only allows refunds, not Voids.
+{% endhint %}
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+### Required Data
+
+| Data you will need to make Void a payment | Where to get this data from                                                | Notes                                                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| <p>The Transaction ID<br></p>             | A payment, or the payment gateway log record attached to a payment.        | <p><br></p>                                                                                            |
+| The Amount to refund                      | A record, or entered into the screenflow field                             |                                                                                                        |
+| Named Credential                          | API Name of the Credential you created with the Configuration steps above. | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts. |
+
+### Logical next steps to do in your Screenflow
+
+| If the transaction was successful                                                                                        | If the transaction failed       |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| Create a new payment record with a negative value to offset the original payment, or adjust the original payment amount. | Show the error message response |
+
+## Making a Refund
+
+To Refund a payment, create a Refund Screen Flow using the Void/Refund Transaction Subflow. You must have the Transaction ID stored in a record, which is usually the Payment Record that was created at the time of the transaction.
+
+1. In your Flow, use the Get Records component to retrieve the record ID that contains the Transaction ID that you wish to refund (eg the Payment Record).
+
+{% hint style="info" %}
+Tip: Although not required, you may want to add a step for the user to confirm the amount or the payment to be refunded.&#x20;
+{% endhint %}
+
+2. Add the  Void/Refund Transaction Subflow to the canvas.
+3. Map the following fields:
+4. 1. Info\_DoRefund: Set as True&#x20;
+   2. Info\_NamedCredential: Type ‘AcceptBlue’ or the name of the External Credential
+   3. Info\_TransactionID: Select Transaction ID for the payment from the Get Records component.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXePwZvVPpNUozpc0vS8iKRTfEEuklfTfBXWiPUneT3HLrr2Pft2Wy2IVi61fy6AlUD5G8qNfWV1SmpYcbK0T5efYJiEU9vzaPkQIHImpQoxZimmCz5TsIYmP-e1RJALqNlcA8nXcP7tuPn5Hww3Xg?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+   4. Refund\_Amount: The amount to refund (it must be equal to or less than the original transaction amount.
+   5. Refund\_Description: Optional
+5. Add a ‘WasError’ decision to continue to the next step in your Flow. If there was no error, for example, you might opt to mark the Payment Record as Refunded in Salesforce or you might choose to create a new, negative value record. If there is an error, you can use the error message you created to display to the user.\ <br>
+
+
+# Saving Cards in Salesforce
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+### Required Data
+
+| Data you will need to save a card                      | Where to get this data from                                                                                                                                                                                                      | Notes                                                                                                                                                            |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tokenized credit card number                           | Output from the Paytram Credit Card Input custom Flow component                                                                                                                                                                  | The raw credit card info is entered into a special protected field and traded for a secure token. This token is used to process the transaction through Paytram. |
+| Named Credential                                       | API Name of the Credential you created with the Configuration steps above.                                                                                                                                                       | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts                                                            |
+| <p>External Credential</p><p><br></p>                  | API Name of the Credential you created with the Configuration steps above.                                                                                                                                                       | This will be constant on all Flows you create to use with Paytram                                                                                                |
+| Paytram External Credential                            | API Name of the Credential you created with the Configuration steps above.                                                                                                                                                       | This will be constant on all Flows you create to use with Paytram                                                                                                |
+| Account, Contact or other record to relate the card to | <p><br></p>                                                                                                                                                                                                                      | <p><br></p>                                                                                                                                                      |
+| Customer Profile ID                                    | A Customer Profile ID field is installed with Paytram on the Contact object, but you can create your own field to store this data on Account or any other object that you’d like to use to represent the customer being charged. | <p><br></p>                                                                                                                                                      |
+| Record to store the saved card info to                 | You can use the Payment Method object that is installed with Paytram, or any object you prefer that has the proper fields to store the saved card information                                                                    | <p><br></p>                                                                                                                                                      |
+
+### Logical next steps to do in your Screenflow
+
+| If the transaction was successful                                                               | If the transaction failed       |
+| ----------------------------------------------------------------------------------------------- | ------------------------------- |
+| Create a record in Salesforce that represents the charge that was made (e.g., a Payment record) | Show the error message response |
+
+## Saving Cards
+
+Cards – or more specifically a customer profile ID and payment profile ID that represent cards– are typically stored as records in an object. This enables multiple cards to be associated with a Contact or an Account. You can either use the Payment Method object that is included with Paytram or use your own object. If you choose to create your own object, you can see which fields are needed by referencing the Payment Method object.&#x20;
+
+Here is an example of a Payment Method record displaying the Gateway Info. This record is associated with the Contact record as a Related object.<br>
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcJ37gjgFGGTwuEtzLWPjMrxjMn2Brf3TEc7YWvigim1pBC_Wx_4K6udcKlk2TIYzupC5vt-8C2aSBWSU_tsqVNJ3qMDHZKa2YV0JCEuXbVF4nbA2h1sPRjo9BrvjTSpu9aRKWf-4jZzZ7Vqg4mgw?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+### Understanding Customers and Payment Profiles
+
+It is important to understand that saved cards in the gateway are associated in a hierarchy under an entity called Customers. A Customer represents the Cardholder or Company making the payments. The Customer will have its own record and ID (named Customer Profile ID), and can have one or more Payment Methods. Each payment method has its own record and ID as well (named Payment Profile ID). Paytram mirrors that behavior so that each saved payment method will reference the Gateway Customer Profile ID and Payment Method ID.
+
+{% tabs %}
+{% tab title="Accept Blue" %}
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FMc8hAa8ehETZ5rJeRdmP%2FSCR-20250115-mu0-2.png?alt=media&amp;token=73549609-4d9d-408c-9fac-3ce44b069db0" alt=""><figcaption></figcaption></figure>
+{% endtab %}
+
+{% tab title="Authorize.net" %}
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2F3Uqco9pYBm6dt78E7DMq%2FSCR-20250115-mw9-2.png?alt=media&amp;token=0b5acd48-d517-44ba-b0c6-75c91b27ea00" alt=""><figcaption></figcaption></figure>
+{% endtab %}
+
+{% tab title="Cardknox" %}
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FNi5zACVKUZBXuOMImqCH%2FSCR-20250115-my0-2.png?alt=media&amp;token=0700cb1b-ebd6-4f3d-a22f-eaaa8e79dff5" alt=""><figcaption></figcaption></figure>
+{% endtab %}
+
+{% tab title="Stripe" %}
+
+{% endtab %}
+
+{% tab title="UsaEpay" %}
+
+<figure><img src="https://3963923104-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FxDloOn8rXTBChTmzNkgG%2Fuploads%2FHlWe1AdljCpznZdgq8xv%2FSCR-20250115-mzf-2.png?alt=media&amp;token=8cef659d-b71a-429d-a2f1-ea0784e90f52" alt=""><figcaption></figcaption></figure>
+{% endtab %}
+{% endtabs %}
+
+### Creating your Screen Flow
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXftmL-zVSWLXU2OJ8QhLwcZ9QEM8jzjt3bKx7rQCqyfhxcKh4niHn7HcZqQzsnqV8-g9Ec-uVY6iH8uFVWp_t6ov77FjBRqk_G4SZnGAWAQHoyPLfrAAHTSJwrFN4ZwsaHAy4wretdIsL5Y4Ov9pg?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+{% hint style="info" %}
+Note: While not absolutely necessary, payment methods will usually be saved under Salesforce Contacts or Accounts. In these instructions, we assume you are relating saved Payment Methods to Contacts in Salesforce. You can adapt these instructions to your unique use case.&#x20;
+{% endhint %}
+
+To securely save a card or an ACH payment method from the Contact or Account record so that it can be used for future payments, create a **Save Card Screen Flow** using Paytram elements, then launch the Flow from the Contact or Account record to save the card relative to that Contact or Account. You may also choose to give users the option to save a card whilst making a payment.
+
+\
+Paytram includes a field called **Customer Profile ID** on the Contact object. This field is used to store the Customer Profile ID that is generated the first time a customer is created in the gateway.  You will reference this field to determine if the Customer has already been created in the Gateway (in which case only the Payment Method needs to be created in the Gateway) or if both the Customer and the Payment Method need to be created in the Gateway.<br>
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcB96L5ZIDwHU9OIZw7F6FJuDHsteWXfBsaeDT6FEXIxaQy43IJu932Wz-h8ak2HgJQm4lavBwL66o8H-4y4qSfkTHOCoDPJdgDHcIPKzzMVr95KDt2MK6p4k_Wt6rDk12B72bK2eVLtX-obrk88w?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+Just as you would do if making a charge, design a Screen Flow with credit card input fields. You can pre-fill the fields for name, address, etc. from the Contact record to the Screen Flow fields, or choose to map those values directly to the Save Customer Subflow. You will also want to check if the Customer Profile ID field has a value. If so, you will want to use that value in your Flow when creating a Payment Method and skip the Create Customer step (which would have otherwise created a new Customer Profile ID). Below are the steps for creating that Flow.<br>
+
+{% hint style="info" %}
+Note: In addition to saving the card, you may want to make a charge at the same time. If so, design the Flow to **first save the card**, and only then **charge the saved card**. You cannot first make a charge and then save the card, because once the card is charged, the secure, one-time use token used to charge the card will not be available to save the card as well.
+{% endhint %}
+
+\
+Use a Get Records element and create a resource for the Contact ID that you want to relate to the saved payment method.<br>
+
+{% tabs %}
+{% tab title="Most Gateways" %}
+Follow the 2 step instructions below to create a **customer**, then create the **payment method** separarely. This allows you to create multiple payments methods under a single customer.
+{% endtab %}
+
+{% tab title="Second Tab" %}
+When using the NMI gateway, you will create the customer and save the payment method using the Paytram - NMI - Save Payment Method subflow. This is because each payment method will be saved under a new customer in the gateway (even if is the same payor).  We will indicate which areas to skip below.
+{% endtab %}
+{% endtabs %}
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfTI8bv14s3JMIbzyq7hgWsgSlvAyyLjlgd0F49_mCU77FVyoBBPoW1aqcl4EG_o0S0HiX-YYaQqLi0p1KS0F6bQObEiKdyfH_aLjxtAX5896RLECWmDi3Ofptmj5h2qFWEysqcdXKg9Zs1SwB3kBI?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+1. Add a Screen element to the canvas and configure it with your input fields like Name, (Amount to Charge - if you are saving and charging at the same time), etc.
+2. 1. Add the Credit Card Input custom component to your Screen. This component outputs a token for the credit card. Configure the fields:
+   2. 1. API Name: This is your choice.
+      2. External Named Credential: ‘AcceptBlueExternal’ (or the API name you chose when you created it.)
+      3. Named Credential Paytram: ‘AcceptBluePaytram’ (or the API name you created it.)
+      4. Action: Pass in the action output for the Process Card Component.
+      5. Label: Enter a label for the component or leave blank.
+      6. Using Accept Blue Sandbox: As appropriate, set this Global Constant to ‘True’ or ‘False’.<br>
+
+         <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdTmNOJT9FzVoMtsKAR5o46bHYn1QI7TXFszZkitfrBqemkoDD9RZ9ysSWJgnr3Hl_Gocak2-80HiHdRwsqyg7lx_bl_m-kRvGPM-wPJQx4uMPDLBX1M-wbNaswOZ1yI_xLoZclFFOaXIrWxS6cviw?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+   3. Add the Paytram Process Card Button to the Screen Flow and configure the fields.
+   4. 1. API Name: Your choice or ‘‘button’
+      2. Label: Your choice or ‘Save Card’.
+      3. Navigate on Click: Set to ‘True’.
+      4. Set Component Visibility: Always.<br>
+
+         <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfcg-SnItK_NVVsb3b8EfuktZ9cCZQv0jqrzyWuejKsv_i7UuyhcOZz81JdNBht8rQmyZQ5K2mkStrNAkcgXfQ3iweBAnkR99H7WYOKq7i0Fse0KRtuqxaUandjpf1RzjcBqudBbPXNX5jFSRSOvwk?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+   5. Click Done.
+
+{% tabs %}
+{% tab title="Most Gateways" %}
+Continue below
+{% endtab %}
+
+{% tab title="NMI" %}
+You will not be checking if the contact has a customer profile id, nor creating a seprate customers and payment methods. Once you have your card input configured, skip to the Saving payment method instructions below.
+{% endtab %}
+{% endtabs %}
+
+1. Next, add a Decision element to the canvas to check if the Contact’s Customer Profile ID field is null.
+2. 1. If null, continue to update the Contact record and create a Customer Profile ID. (See Step 4.)
+   2. If not null, store the value of the Customer Profile ID in a variable and proceed to creating the Payment Method.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXd2SxPTHhT_nnHYfMcCGCzqPpa80It0ADvj4HI8D_YzISfBa08zouezFPan4xAN_eWe6psNmn_YuGPfaRtG_ME062j7qi19ZiiKWOi0bFB1Mlzi3KTn-XJ56-yyqfAYNyqFjZAnXvw5LPpAYJIcg5A?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. If the Contact does not have an Accept Blue Customer Profile ID, you can use Paytram components to update the Contract record and then save the card using the Save Card Flow using Paytram components. Under your ‘No’ Decision path, add the Paytram – AcceptBlue - Save Customer Subflow and map the following fields:
+4. 1. Info\_FirstName: From the Screen Flow or Contact record.
+   2. Info\_LastName: From the Screen Flow or Contact record.
+   3. Info\_NamedCredential: ‘AcceptBlue’.
+   4. The Contact’s Salesforce ID (optional).<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXf00r1yy-Wf4VA4-VCa5_hgHtXqLbb9sSlIGER1ts0HT2WIsrXXZ1-36z6OfW5xEa25Sf2wVwMb1ebVCc6QsBfh2sCVKgD8bOosOWzNbY20WjjQISiWIuIW3oZ2nketAz28lRaQGjMaETmeAZ6Axw?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+   5. Check the Manually Assign Variables checkbox. Then:
+   6. 1. Create text variables for the Error Message and Customer Profile ID responses.
+      2. Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made.
+   7. Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdha1l06rFPONXyL02TZhlNDAfd6vTG0dp5rjz7Zggbkhn5USgxK7iQLK42Yd23eyolp0bh5aw1ILDa9x6WorvLcHnOpOWy5ZJaBZNgc1k08ONhoi2aO4RLLP4fu38OoPhWEeiWzIuJltMrSY9p5Fw?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+Now that the Customer Profile ID is either created - or previously created and retrieved - you can move on to creating the Payment Method in Accept Blue.
+
+{% tabs %}
+{% tab title="All Gateways" %}
+Follow the instructions below
+{% endtab %}
+
+{% tab title="USAePay" %}
+You cannot save a payment method directly using the card token. Instead follow these directions.
+
+1. After saving the customer, create a $1 authorization using the PayTram - Usaepay - Authorize Card subflow.&#x20;
+2. Retrieve back the Transaction ID from the response
+3. Follow the instructions below to use the Save Payment Method subflow.
+   1. Instead of mapping the CC\_CreditToken, you will map the Auth\_TransactionId field with the Transaction ID you received from the $1 step.
+4. Continue mapping the other fields as described below.
+   {% endtab %}
+
+{% tab title="NMI" %}
+
+{% endtab %}
+{% endtabs %}
+
+### Saving the Payment Method
+
+5. Add the Save Payment Method Subflow to your Save Card Flow.
+6. Map the following fields:
+7. 1. Info\_FirstName: From Screen Flow or Contact record.
+   2. Info\_LastName: From Screen Flow or Contact record.
+   3. Info\_NamedCredential: ‘AcceptBlue’
+   4. CC\_CreditCardToken: The output Token of the Credit Card fields component. (Navigate to that Screen Flow component and you will see the Token value to select).\ <br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXd2zF-xTqrx67ba4uVn_ySppz7hps2m7N2sLZjo4Njw3p96BxBC8FSicIOf_gAQsOA1GaWFLBV0BRTQ2q4HK8hDwI3JthhzI9K-Hn2Op-qtcgBux84YDsVpZL3xnFV5CV1viXJpj2Vuq1xgzYWFfoo?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+   5. Info\_CustomerProfileID: The newly created or retrieved Customer Profile ID. (this is not needed for NMI)
+   6. Optionally, map the Info\_Street and Info\_Zip fields as well.
+   7. If saving an ACH method instead of a credit card, set the Info\_SaveACH switch to ‘Included’ and map the following fields:&#x20;
+   8. 1. ACH Account Number
+      2. Account Type (checking or savings)
+      3. Routing number fields\
+         (These 3 fields are mapped instead of the CC\_CreditCardToken)
+8. Check the Manually Assign Variables checkbox.
+9. 1. Create text variables for the Error Message and Payment Profile ID responses
+   2. Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made.
+   3. Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.
+10. Use a Create Records element to save the payment method as a record.\
+    \
+    Use the values from the newly created Gateway Log Record you have just mapped in the Save Payment Method Subflow. You need to follow this process because certain data, like the card's last four digits, expiration date, and other information, was not directly accessible by Salesforce when it was entered in the Secure Credit Card Input component. Instead, it is stored in the Gateway Log Record, which is created when the payment method is saved to the Gateway.<br>
+
+In the Create Records element, assign the following field values:
+
+1. Payment method name: Input any value. Paytram installs a Flow that will rename the payment method with an appropriate name in the format {Contact Name} | Credit Card or ACH | Credit Card Type | Expiration Date. You can see this on the Payment Method record page:\
+   \
+   ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXe5iKGP5SuHwKzkNcgfXNy4_Ey3BlKP7lcKk8SWaSKiiSMPndGmX52cTrY30VJrXfGLBEiMo8bZE9H7UPSNRE112xmVBUJh43NHgvnDkoqaVRr4Iw9yRphGkB3xn2s272Q4M3hjXlpjd9Zg9Jrj-E8?key=esorVVMR3D62PAiYn8TVv7VL)\ <br>
+2. Active: True
+3. Contact: the Contact’s Salesforce ID
+4. Payment Profile ID: The ID that was generated by the Gateway (for NMI this will be the same value as the customer profile id)
+5. Customer Profile ID: The ID that was generated by the Gateway (for NMI this will be the same value as the payment profile id)
+6. Type: Credit Card or ACH
+7. Payment Gateway: Accept Blue
+8. First and Last Name: The Cardholder name&#x20;
+9. Account Type: Gateway Log > Account Type
+10. Expiration Date: Gateway Log > Expiration Date
+11. Last Four: Create a new formula variable to compute the last four characters of the Gateway Log > Card/Account Number to use for this field.
+12. The card is now successfully saved. If you want to charge the card now with an initial amount, follow the below steps, starting from step 3.
+13. Save the Flow.
+
+
+# Charging Previously Saved Cards
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+Required Data
+
+{% tabs %}
+{% tab title="Most Gateways" %}
+Continue reading
+{% endtab %}
+
+{% tab title="NMI" %}
+You will only be using the Customer Profile ID, not the Payment ID. Ignore all references to Payment Id.
+{% endtab %}
+{% endtabs %}
+
+| Data you will need to charge a saved card | Where to get this data from                                                | Notes                                                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Named Credential                          | API Name of the Credential you created with the Configuration steps above. | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts |
+| <p>The Amount to charge</p><p><br></p>    | A screenflow field or data stored in a record.                             | <p><br></p>                                                                                           |
+| Customer Profile ID                       | Payment Method record                                                      | <p><br></p>                                                                                           |
+| Customer Payment ID                       | Payment Method record                                                      | <p><br></p>                                                                                           |
+
+Logical next steps to do in your Screenflow
+
+| If the transaction was successful                                                               | If the transaction failed       |
+| ----------------------------------------------------------------------------------------------- | ------------------------------- |
+| Create a record in Salesforce that represents the charge that was made (e.g., a Payment record) | Show the error message response |
+
+Charging a saved payment method is somewhat similar to charging a new card. Instead of showing credit card inputs on a form to collect details of the card, you will present users with a list of Payment Records related to the Contact or Account you wish to charge. Once a Payment Record is selected in the Flow, its field data, including the Customer Profile ID and Payment Profile ID will be available to pass to the Charge Payment Method Subflow.
+
+{% hint style="info" %}
+When charging a saved method from a screenflow, use the Charge Payment Method subflow.
+
+When charging from other flow types (ie record triggered or scheduled etc)\
+• If your see a "Charge Payment Method Recurring" subflow, use that.
+
+• If you only have a "Charge Payment Method" subflow, use that, but it must run on the Async flow path, not immediately.
+{% endhint %}
+
+1. Use a Get Records element to retrieve the Payment Methods that are related to the Contact you wish to charge, for the gateway you want to charge to (if using multiple gateways or gateway accounts).
+2. Display the retrieved payment methods in a picklist, datatable, or any other component that allows the user to view and select the desired payment method. Store the values of the selected payment method.
+3. Add the Charge Payment Method Subflow to your Flow.
+4. Map the following fields:
+5. 1. Info\_Amount: The amount to charge.
+   2. Info\_CustomerProfileId: The Customer Profile Id from the selected payment method.
+   3. Info\_PaymentProfileId: The Payment Profile Id of the selected payment method.
+   4. Info\_NamedCredential: ‘AcceptBlue’.
+   5. Info\_Description and info\_Invoice: optional<br>
+
+      <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXec2jQSc_xHGCvG4FOXafHEptVJ6ZISc-9puGodCXMFAhmp1mOzcas3lNjmRWMBswZ77PZs1p8lIfyApJZtxowFBc49e2BLnM4ry-1n9esfznnperNMrRLiQruvYx_L_7ILUkEQM6n9Hy2eJvQv274?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+6. Check the Manually Assign Variables checkbox. Then create:
+7. 1. Text variables for the Error Message and Transaction ID responses
+   2. A record variable for the GatewayLogRecord that is created when the charge card transaction is made.
+   3. A boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.
+
+Use a Decision element to determine whether to display the error message (if applicable) or create a payment record in Salesforce if the payment was successful.
+
+
+# Setting up Recurring payments
+
+{% hint style="warning" %}
+**The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)**
+{% endhint %}
+
+Charging recurring payments is functionally the same as Charging Previously Saved Cards, except that the payments will process automatically on a schedule.
+
+Paytram includes tools to create multiple recurring payments easily, for use when setting up subscriptions or splitting payments.
+
+<br>
+
+### Required Data
+
+| Data you will need to setup recurring payment records | Where to get this data from                    | Notes       |
+| ----------------------------------------------------- | ---------------------------------------------- | ----------- |
+| The Total Amount to charge                            | A screenflow field or data stored in a record. | <p><br></p> |
+| # of payments to make                                 | (ie 12 payments)                               | <p><br></p> |
+| Frequency and Interval of payments                    | This will compute the Date to charge           | <p><br></p> |
+
+| Data you will need to charge a recurring payment record | Where to get this data from                                                | Notes                                                                                                 |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Named Credential                                        | API Name of the Credential you created with the Configuration steps above. | This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts |
+| Customer Profile ID                                     | Payment Method record                                                      | <p><br></p>                                                                                           |
+| Customer Payment ID                                     | Payment Method record                                                      | <p><br></p>                                                                                           |
+
+\ <br>
+
+### Logical next steps to do in your Screenflow
+
+| If the transaction was successful                                                                         | If the transaction failed       |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Create or update a record in Salesforce that represents the charge that was made (e.g., a Payment record) | Show the error message response |
+
+Recurring payments can be made from any record that has fields to reference for amount, date, and payment method to charge. (Actually, the payment method doesn’t necessarily need to be stored or related to the record. For example, your workflow might support a default payment record marked as default to be retrieved and used for the charge).<br>
+
+A new scheduled flow (usually scheduled to run once per day), will retrieve records marked to be processed on the current date and process the charge by passing the Named Credential, Amount, Customer Profile ID and Payment Profile ID.
+
+**There are therefore two separate parts to consider when dealing with recurring payments:**
+
+* Creating the records at the desired recurring schedule (i.e. monthly, weekly, annually, etc.)
+  * E.g. a $1200 balance is to be made with twelve $100 payments on the 1st of the month, so 12 payment records dated 1/1, 2/1, 3/1 etc need to be created.
+* Processing the charges on the correct dates
+  * E.g. A flow needs to run on a daily schedule to retrieve all payments dated for the current date that are scheduled for payment, and process them using the appropriate Payment Method.
+
+### 2 methods to setup records for recurring payments
+
+#### Creating multiple records according to a recurring schedule
+
+Paytram includes a calculator to help split and calculate dates for recurring schedules.
+
+For example, a payment of $1200 split over 12 months would equal 12 payments of $100 each. Creating those 12 payment records - each dated with the correct date - would be time consuming. Using the Paytram - Tool - Schedule Payments Calculator Subflow helps to manage this challenge.
+
+When creating a new Flow to use the Schedule Payments Calculator Subflow, you will need to calculate or explicitly set the:&#x20;
+
+* Date to Start
+* Number of Payments
+* Total Amount to Charge (which will be split by the number of payments for each instance of the charge)
+
+1. Create a Flow called, for example, ‘Create Recurring Payments’.
+2. Configure the Screen with the Date to Start, Number of Payments, Frequency of Payments (if there is more than one option) and Total Amount to Charge fields.\
+   \
+   \ <br>
+
+   <figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdYzZ-iQ1idOfjZSMur6D-um5zO5R0nILizUhqJeFnTFq0coJQp7YepLXkcWXqwhDfEqkRR4euA8LKth_1a2A45rtGXdTXYWo6VoQC07zH1y-gzenhwvHbTVQkZI0aevKj9Ard0ORdZZSUpcivJ6pg?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+3. Add the Paytram - Tool - Schedule Payments Calculator Subflow to the canvas and (for general usage) map the following fields:
+4. 1. Frequency (appropriate values are Monthly, Weekly, Quarterly, or Annually)
+   2. \# of iterations: Number of payments
+   3. Start Date: Date to Start
+   4. Total Amount: Total amount to charge
+
+<figure><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeG6SftBXcjFxkucUVrA7L9MrMzRltIjHKDz_Qy0JkFr1qjjO3LGLylRjEyWh0TiiHr1HvhfKbujtUUVpl9dl6VLCqOp1EEoQTX2gWo7E_29kqC6UK0rV3IamBgShg1ZozwywfZX03d9t5df3Zw75s?key=esorVVMR3D62PAiYn8TVv7VL" alt=""><figcaption></figcaption></figure>
+
+For our example of $1200, with the Number of iterations as 12 and a start date of 1/1/2025, the calculator will return values of $100 for AmountPerPayment, 1/1/2025 for FirstScheduledDate, 12/1/2025 for LastScheduledDate, and the following dates for the date collection variable: 1/1/2025, 2/1/2025, 3/1/2025, 4/1/2025, 5/1/2025…..12/1/2025.
+
+You can then loop that date collection to iterate the dates and create correctly dated payment records. You will likely want to add a flag in the record to indicate that this record was not paid (i.e. have a Paid checkbox that is unchecked, or a checkbox that indicates that this is a future scheduled credit card payment), and perhaps to indicate that the scheduled date vs. the paid date, should they be different.<br>
+
+Additionally, you will likely want to reference the payment method to charge. This can be done as a step in the Flow similar to the Charging Previously Saved Cards sample Flow above (e.g. allow the user to choose the desired card to charge). Store the selected card as a lookup in the payment record you will be creating so that it will be available to pass to the Charge Saved Payment Method Flow.
+
+### **Advanced usage**
+
+Some tips for advanced users:
+
+* You can use custom months between payments instead of frequency. For example, 8 would create a date collection like 1/1/2025, 9/1/2025, 5/1/2026, etc.
+* If you would like to charge the last day of the calendar month (which is not constant as months can have between 28 and 31 days), enable Use Last Day of Month.
+* If Use Start Date For First Payment is also enabled and has a value, then the first date in the collection would be the date specified, and the second payment would be the last day of the following month. This can be useful if you would like to charge most payments on the last day of the month, but the first payment is to be made earlier.
+
+### Creating open ended recurring payments (subscriptions)&#x20;
+
+If you would like to charge the same amount on a schedule as is commonly used for subscription fees and do not want to create multiple post dated payment records as placeholders for the payments, then you would not use the Paytram Subflow calculator tool. Instead, you would simply need a record with the following fields:
+
+* Amount to charge
+* Day of month to charge
+* Payment method lookup
+* Alternatively, you can create a ‘Default’ checkbox field on a payment method and get the default payment method of the Contact each time the recurring payment is run.
+* End date or Flag for Active/Inactive<br>
+
+Follow the instructions below to learn how to charge the desired amount on the correct day.
+
+### Processing the charges on the correct dates
+
+{% hint style="info" %}
+Note: This process can be used for any future dated payment. For example, a one-time future payment. It is not exclusive to a set of recurring payments.
+{% endhint %}
+
+To charge payment records that have a date, amount, and lookup to a payment method, create a Scheduled Flow that runs daily at a specific time. For example, 6 AM daily.
+
+1. Get all records that match the criteria. For example, get all payment records dated today that have a related payment method lookup, that are unpaid, or have some other flag indicating that they are eligible to charge.
+2. Insert a Wait element in the Scheduled Flow. (The minimum amount of time to wait is one minute. This is not a feature of Paytram but a limitation of Salesforce.) Add the Charge Payment Method Recurring Subflow and map the following fields:
+3. 1. Info\_Amount: The amount to charge.
+   2. Info\_CustomerProfileId: The Customer Profile Id from the referenced payment method.
+   3. Info\_PaymentProfileId: the payment profile id of the looked up payment method
+   4. Info\_NamedCredential: 'AcceptBlue'
+   5. Info\_Description and info\_Invoice: optional
+4. Check the Manually Assign Variables checkbox
+5. 1. Create text variables for the Error Message and Transaction ID responses
+   2. Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made
+   3. Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.
+6. Use a decision element to determine whether to display the error message (if applicable) or update the payment record in Salesforce if the payment was successful to indicate that it was paid (i.e. check a Paid checkbox).&#x20;
+7. You MUST also specify a fault path for each component of the Flow. Without that, Salesforce will retry any failed flows which may result in duplicate charges being generated for your customers.
+
+\ <br>
+
+
+# Payment Forms
+
+Creating payment links or payment forms to charge or capture and save payment information is easy and supported with Paytram.
+
+You can use Screenflows to design payment forms, URL parameters to pass variables (like record ID) to the flow, and Salesforce Digital Experience sites our Lightning Out to present the Flows on a public webpage.
+
+### Designing Your Flows/Forms for Use on a Public Site
+
+### Set Flow or individual subflows to run as System so it has access to read or create records
+
+{% hint style="danger" %}
+Ensure that only fields that you don't mind sharing are including in any Get Record, if you retreive all fields, they will all be accssable to the user from their browser console.
+{% endhint %}
+
+### Create a Digital Experience Site
+
+### Assigning the correct permissions and profile settings
+
+#### External Named Credentials
+
+Ensure that that the Guest User profile has permissions for the External named Credental
+
+#### Flow Access
+
+Ensure that the Guest User proflie has access to the Flow\
+To do this you will have to manage the Flow access to override the default 'All' and assign to specific profiles, including Guest Profile.
+
+

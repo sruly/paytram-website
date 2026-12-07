@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paytram | Payments inside Salesforce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L10 14.8l-5.3 2.9 1.2-5.9L1.4 7.7l6-.7z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 38 27"><path fill="#00A1E0" d="M15.8 3.1A6.6 6.6 0 0 1 20.6 1a6.7 6.7 0 0 1 5.8 3.4 8 8 0 0 1 3.3-.7A8.2 8.2 0 0 1 38 11.9a8.2 8.2 0 0 1-9.8 8 6 6 0 0 1-7.9 2.4 6.9 6.9 0 0 1-12.8-.3 6.3 6.3 0 0 1-1.3.1A6.4 6.4 0 0 1 0 15.7a6.4 6.4 0 0 1 3.2-5.6A7.3 7.3 0 0 1 2.6 7.2 7.3 7.3 0 0 1 15.8 3.1z"/></symbol>
+</svg>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="https://fast-track-digital.gitbook.io/paytram-documentation/">Guide</a></li>
+      <li><a href="partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>The easiest, <span>most flexible</span> way to accept payments in Salesforce.</h1>
+      <p class="lead">Your objects. Your Flows. Your gateway.</p>
+      <div class="actions">
+        <a class="btn btn-primary arrow" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+        <a class="btn btn-ghost btn-play" href="demo.html">Watch demo</a>
+      </div>
+      <a class="hero-rating" href="#reviews">
+        <span class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+        5.0 on AppExchange
+      </a>
+    </div>
+    <figure class="hero-shot">
+      <img src="img/charge.png" alt="Paytram's Make Payment form open on a Salesforce Opportunity">
+    </figure>
+  </div>
+</section>
+
+<div class="gateways">
+  <div class="wrap">
+    <p>Supported gateways</p>
+    <div class="gw-row">
+      <img src="img/gw-authnet.png" alt="Authorize.net">
+      <img src="img/gw-stripe.png" alt="Stripe" class="tall">
+      <img src="img/gw-nmi.webp" alt="NMI">
+      <img src="img/gw-usaepay.png" alt="USAePay">
+      <img src="img/gw-acceptblue.png" alt="Accept Blue" class="tall">
+      <img src="img/gw-cardknox.png" alt="Cardknox / Sola" class="tall">
+    </div>
+  </div>
+</div>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2>Rated 5 stars on AppExchange.</h2>
+      <a class="rating" href="https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754&tab=r">
+        <svg class="sf"><use href="#cloud"/></svg>
+        <span>
+          <span class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+          <small>See all reviews →</small>
+        </span>
+      </a>
+    </div>
+    <div class="carousel" aria-roledescription="carousel" aria-label="AppExchange reviews">
+      <div class="rev-track" tabindex="0">
+        <div class="rev">
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <blockquote>"Paytram is great as it allows us to use and charge Payments across different objects. … When I need to migrate a client to a payment solution this is the only one I look at."</blockquote>
+          <cite><b>B.C.</b> · Salesforce consultant</cite>
+        </div>
+        <div class="rev">
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <blockquote>"We’ve been using PayTram for about a year now, and it’s honestly been one of the best additions to our Salesforce setup. … It integrates smoothly with Flows, works with all the objects we need, and lets us manage both credit card and ACH payments without any headaches."</blockquote>
+          <cite><b>M.G.</b> · Nonprofit</cite>
+        </div>
+        <div class="rev">
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <blockquote>"The best part is there are no additional costs, transaction fees ontop of the usual Stripe fees we pay. That was the part that ultimately led to the decision to go with paytram and we are not dissappointed."</blockquote>
+          <cite><b>A.N.</b> · AppExchange review</cite>
+        </div>
+        <div class="rev">
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <blockquote>"Works great with multiple objects charging cards, ACH and the team is fantastic a real joy to work with."</blockquote>
+          <cite><b>K.S.</b> · AppExchange review</cite>
+        </div>
+        <div class="rev">
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <blockquote>"Few things are as frustrating as having to update customer details in your CRM, then again in your payment processor… With PAYTRAM, everything is finally in one place—simple and super convenient."</blockquote>
+          <cite><b>P.H.</b> · AppExchange review</cite>
+        </div>
+      </div>
+      <div class="car-ctrl">
+        <button class="car-btn" data-dir="-1" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="car-dots"></div>
+        <button class="car-btn" data-dir="1" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <script>
+    (()=>{const c=document.querySelector('.carousel'),t=c.querySelector('.rev-track'),cards=[...t.children],dots=c.querySelector('.car-dots');
+    const per=()=>Math.max(1,Math.round(t.clientWidth/cards[0].offsetWidth)),pages=()=>Math.ceil(cards.length-per()+1);
+    const step=()=>cards[1].offsetLeft-cards[0].offsetLeft,cur=()=>Math.round(t.scrollLeft/step());
+    const go=i=>t.scrollTo({left:((i%pages())+pages())%pages()*step(),behavior:'smooth'});
+    const draw=()=>{dots.innerHTML='';for(let i=0;i<pages();i++){const d=document.createElement('button');d.setAttribute('aria-label','Go to review '+(i+1));d.className=i===cur()?'on':'';d.onclick=()=>go(i);dots.appendChild(d);}};
+    c.querySelectorAll('.car-btn').forEach(b=>b.onclick=()=>go(cur()+ +b.dataset.dir));
+    t.addEventListener('scroll',()=>{clearTimeout(t._s);t._s=setTimeout(draw,80);});addEventListener('resize',draw);draw();
+    let hold=false;c.onmouseenter=()=>hold=true;c.onmouseleave=()=>hold=false;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur()+1)},7000);})();
+    </script></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Features</p>
+        <h2>Process payments on any record, in any object.</h2>
+      </div>
+      <p>Charge cards, process ACH and automate billing on your objects, your pages and your Flows.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="0">Charge cards</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="1">Accept ACH</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="2">Refund and void</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="3">Pay vendors</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="4">Automate</button>
+    </div>
+
+    <div class="panel on">
+      <div>
+        <h3>Charge any record.</h3>
+        <p>Charge a Contact, an Opportunity, a custom invoice object or anything else in your org. All without leaving the record you’re working on.</p>
+        <ul>
+          <li><b>Embed anywhere.</b> Drop the payment component on any page layout, or launch it as a popup from any record.</li>
+          <li><b>Auto-prefill.</b> Cardholder name, amount and other fields fill in from the record. Less manual entry, fewer errors.</li>
+          <li><b>Saved payment methods.</b> Store unlimited tokenized cards and bank accounts per customer for one-click repeat billing.</li>
+          <li><b>Split and schedule.</b> Split payments across cards, break a charge into installments, or set up recurring billing.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/charge.png" alt="Charge card form"></div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h3>Save fees with ACH billing.</h3>
+        <p>Accept any major card type and ACH/eCheck. Switch between card and bank account in one click.</p>
+      </div>
+      <div class="shot" style="background:#F9F3DF"><img src="img/ach.png" alt="ACH payment form"></div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h3>Void and refund from the record.</h3>
+        <p>No logging into your gateway portal. Every transaction is on the record, so you void or refund it right there.</p>
+        <ul>
+          <li><b>Partial refunds.</b> Enter any amount up to the original charge.</li>
+          <li><b>Permission-based.</b> Control who can view saved methods, charge and refund. Set refund limits by user.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/refund.png" alt="Refund dialog on payment history"></div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h3>Accounts payable, inside Salesforce.</h3>
+        <p>Most Salesforce payment apps only collect money. Paytram also sends it. Pay vendors, suppliers and contractors by outbound ACH.</p>
+        <ul>
+          <li><b>Batch or individual.</b> Pay a single vendor or your whole payables queue in one click.</li>
+          <li><b>Multiple bank accounts.</b> Switch accounts for different payment runs or business entities.</li>
+          <li><b>On demand or fully automated.</b> Run payables on a schedule or from any record.</li>
+          <li><b>End-to-end A/P.</b> Combine with portals, email templates and document generation for a workflow that practically runs itself.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/ap.png" alt="Batch vendor payment confirmation"></div>
+    </div>
+    <div class="panel">
+      <div>
+        <h3>Simplify your workflow.</h3>
+        <p>Eliminate manual steps by connecting payments to the processes you already run in Salesforce. Paytram runs inside Flow, so your automation options are virtually unlimited.</p>
+        <ul>
+          <li><b>Recurring billing.</b> Charge on any schedule.</li>
+          <li><b>Triggered charges.</b> Run one-time charges automatically when a record changes.</li>
+          <li><b>Batch processing.</b> Process payments across many records at once.</li>
+          <li><b>Smart gateway routing.</b> Send charges to different gateways or merchant accounts by service type, amount or business rule.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/flow.png" alt="Flow with a Paytram charge step"></div>
+    </div>
+  </div>
+</section>
+
+<section class="clouds" id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Solutions</p>
+        <h2>Built for flexibility and compatibility.</h2>
+      </div>
+      <p>Sales Cloud, Service Cloud, NPSP, Nonprofit Cloud, Platform. Paytram works in all of them, with any data model. Connect your gateway and start processing in hours.</p>
+    </div>
+    <div class="cloud-grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+        <h3>Payments</h3>
+        <p>Charge a contact, collect on an opportunity, or bill any custom object. One-time, split across cards, or recurring.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>Donations</h3>
+        <p>NPSP, Nonprofit Cloud or any edition. No special setup. Donation forms and payment links flow straight into your CRM.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>
+        <h3>Accounts payable</h3>
+        <p>Pay vendors by outbound ACH, one at a time or in batches. Your whole A/P cycle, without leaving Salesforce.</p>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Sales Cloud</span><span class="chip">Service Cloud</span><span class="chip">Experience Cloud</span><span class="chip">NPSP</span><span class="chip">Nonprofit Cloud</span><span class="chip">Platform</span><span class="chip">Industries</span>
+    </div>
+  </div>
+</section>
+
+<section class="security" id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Security</p>
+        <h2 style="color:#fff">100% native Salesforce. 0% sensitive data.</h2>
+      </div>
+      <p>Sensitive card information is entered on hosted, tokenized payment forms, so it never passes through Paytram or Salesforce servers.</p>
+    </div>
+    <div class="sec-grid">
+      <div><span class="big">SAQ-A</span><h3>PCI compliance</h3><p>Paytram Plus qualifies for PCI SAQ-A through hosted tokenization.</p></div>
+      <div><span class="big">0</span><h3>Middleware servers</h3><p>No middleware. No middleman fees. Paytram talks to your gateway straight from Salesforce.</p></div>
+      <div><span class="big">Per user</span><h3>Permission controls</h3><p>Decide who can view saved methods, charge, and refund. Cap refund amounts by user, or require approvals to charge.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="admins">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Built for Salesforce admins</p>
+      <h2 style="margin-top:12px">Build it in Flow, no Apex required.</h2>
+      <div class="steps">
+        <div class="step"><b>✓</b><div><h3>Your data model</h3><p>Works on any standard or custom object. No required “Payment” objects or junction records to learn.</p></div></div>
+        <div class="step"><b>✓</b><div><h3>Your screens</h3><p>No pre-built UI to work around. Prefill fields, add conditional logic and trigger post-payment automations, like any Screen Flow.</p></div></div>
+        <div class="step"><b>✓</b><div><h3>Your deployment</h3><p>Any Flow, any page, any edition. Sales, Service, Platform, Experience Cloud, NPSP or any Industry.</p></div></div>
+      </div>
+      <a class="btn btn-ghost arrow" href="https://fast-track-digital.gitbook.io/paytram-documentation/">Read the setup guide</a>
+    </div>
+    <div class="shot"><img src="img/flow.png" alt="Flow diagram with a Paytram charge step"></div>
+  </div>
+</section>
+
+<section class="paths" id="paths">
+  <div class="wrap">
+    <div class="path-grid">
+      <div class="path">
+        <p class="eyebrow">Set it up yourself</p>
+        <h3>Follow the guide.</h3>
+        <p>Step-by-step setup for each gateway, plus recipes for card charges, saved cards, recurring billing, refunds and payment forms.</p>
+        <a class="btn btn-ghost arrow" href="https://fast-track-digital.gitbook.io/paytram-documentation/">Open the guide</a>
+      </div>
+      <div class="path alt">
+        <p class="eyebrow">Implementation services</p>
+        <h3>Have our team build it.</h3>
+        <p>Fast Track Digital, the team behind Paytram, can build your payment flows, donation forms and billing for you.</p>
+        <a class="btn btn-ghost arrow" href="https://cal.com/sruly/15">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2>One plan. All features. A fraction of the cost.</h2>
+      </div>
+      <p>Competitors charge $6,000+ a year for fewer features, plus per-user or per-transaction fees. Paytram doesn't.</p>
+    </div>
+    <div class="price-grid two">
+      <div class="plan">
+        <h3>Paytram Free</h3>
+        <div class="amt">$0</div>
+        <p>Get started in minutes. No credit card, no sales call, no commitment.</p>
+        <ul>
+          <li>Charge cards</li>
+          <li>Authorize.net</li>
+          <li>Embed on any page</li>
+          <li>Any Screen Flow, any workflow</li>
+          <li>PCI compliant</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm" href="https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754">Install from AppExchange</a>
+      </div>
+      <div class="plan feat">
+        <span class="tag">Most teams</span>
+        <h3>Paytram Plus</h3>
+        <div class="amt">$2,500<small> / year</small></div>
+        <p>More gateways, more features, more automation.</p>
+        <ul>
+          <li>Cards and ACH</li>
+          <li>Saved payment methods</li>
+          <li>Recurring charges</li>
+          <li>Voids and refunds</li>
+          <li>All 6 gateways</li>
+          <li>PCI SAQ-A, the most secure level</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-primary" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+      </div>
+    </div>
+
+    <div class="qs">
+      <div>
+        <span class="badge">QuickStart</span>
+        <div class="amt">$999</div>
+      </div>
+      <div>
+        <h3>Want us to walk you through it?</h3>
+        <p>Our white glove installation gets you live pronto. We configure your gateway connection and build your initial Flows with you. You leave with everything you need to deploy with confidence.</p>
+      </div>
+      <a class="btn btn-ghost arrow" href="https://cal.com/sruly/15">Book a QuickStart</a>
+    </div>
+    <p class="np">Discounts available for nonprofits.</p>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div>
+      <h2>Start processing payments in Salesforce today!</h2>
+      <p>Install Paytram and be up and running in a matter of hours.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary arrow" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+      <a class="btn btn-ghost btn-play" href="demo.html">Watch demo</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="img/logo.png" alt="Paytram">
+        <p>Native payment processing for Salesforce.<br>Built by Fast Track Digital.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#security">Security</a></li><li><a href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="https://fast-track-digital.gitbook.io/paytram-documentation/">Guide</a></li><li><a href="demo.html">Demo video</a></li><li><a href="#">FAQ</a></li><li><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=6c11a859-da51-404f-b8d4-1b3598417754">AppExchange</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="partners.html">Partners</a></li><li><a href="https://cal.com/sruly/15">Book a demo</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Fast Track Digital</span></div>
+  </div>
+</footer>
+
+<div class="mock-note">Mockup v2</div>
+
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{
+  tabs.forEach((x,j)=>x.setAttribute('aria-selected',i===j));
+  panels.forEach((p,j)=>p.classList.toggle('on',i===j));
+}));
+</script>
+</body>
+</html>

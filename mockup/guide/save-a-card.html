@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save a card | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html" class="on" aria-current="page">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Saved cards and recurring</p>
+    <h1>Save a card</h1>
+    <p class="summary">Tokenize a card and store it on a record.</p>
+    <div class="prose"><div class="callout callout-warning">
+
+
+<p><strong>The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)</strong></p>
+</div>
+
+
+<h3 id="required-data">Required Data</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data you will need to save a card</th>
+<th>Where to get this data from</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tokenized credit card number</td>
+<td>Output from the Paytram Credit Card Input custom Flow component</td>
+<td>The raw credit card info is entered into a special protected field and traded for a secure token. This token is used to process the transaction through Paytram.</td>
+</tr>
+<tr>
+<td>Named Credential</td>
+<td>API Name of the Credential you created with the Configuration steps above.</td>
+<td>This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts</td>
+</tr>
+<tr>
+<td><p>External Credential</p><p><br></p></td>
+<td>API Name of the Credential you created with the Configuration steps above.</td>
+<td>This will be constant on all Flows you create to use with Paytram</td>
+</tr>
+<tr>
+<td>Paytram External Credential</td>
+<td>API Name of the Credential you created with the Configuration steps above.</td>
+<td>This will be constant on all Flows you create to use with Paytram</td>
+</tr>
+<tr>
+<td>Account, Contact or other record to relate the card to</td>
+<td><p><br></p></td>
+<td><p><br></p></td>
+</tr>
+<tr>
+<td>Customer Profile ID</td>
+<td>A Customer Profile ID field is installed with Paytram on the Contact object, but you can create your own field to store this data on Account or any other object that you’d like to use to represent the customer being charged.</td>
+<td><p><br></p></td>
+</tr>
+<tr>
+<td>Record to store the saved card info to</td>
+<td>You can use the Payment Method object that is installed with Paytram, or any object you prefer that has the proper fields to store the saved card information</td>
+<td><p><br></p></td>
+</tr>
+</tbody></table></div>
+<h3 id="logical-next-steps-to-do-in-your-screenflow">Logical next steps to do in your Screenflow</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If the transaction was successful</th>
+<th>If the transaction failed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create a record in Salesforce that represents the charge that was made (e.g., a Payment record)</td>
+<td>Show the error message response</td>
+</tr>
+</tbody></table></div>
+<h2 id="saving-cards">Saving Cards</h2>
+<p>Cards – or more specifically a customer profile ID and payment profile ID that represent cards– are typically stored as records in an object. This enables multiple cards to be associated with a Contact or an Account. You can either use the Payment Method object that is included with Paytram or use your own object. If you choose to create your own object, you can see which fields are needed by referencing the Payment Method object.&#x20;</p>
+<p>Here is an example of a Payment Method record displaying the Gateway Info. This record is associated with the Contact record as a Related object.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-01.svg" alt=""></figure>
+
+<h3 id="understanding-customers-and-payment-profiles">Understanding Customers and Payment Profiles</h3>
+<p>It is important to understand that saved cards in the gateway are associated in a hierarchy under an entity called Customers. A Customer represents the Cardholder or Company making the payments. The Customer will have its own record and ID (named Customer Profile ID), and can have one or more Payment Methods. Each payment method has its own record and ID as well (named Payment Profile ID). Paytram mirrors that behavior so that each saved payment method will reference the Gateway Customer Profile ID and Payment Method ID.</p>
+<div class="tabset">
+
+
+
+<div class="tabpane" data-title="Accept Blue">
+
+
+
+<figure><img loading="lazy" src="img/052cc49f7895.png" alt=""></figure>
+
+
+</div>
+
+
+
+<div class="tabpane" data-title="Authorize.net">
+
+
+
+<figure><img loading="lazy" src="img/d66371002a9f.png" alt=""></figure>
+
+
+</div>
+
+
+
+<div class="tabpane" data-title="Cardknox">
+
+
+
+<figure><img loading="lazy" src="img/61f9d42884f6.png" alt=""></figure>
+
+
+</div>
+
+
+
+<div class="tabpane" data-title="Stripe">
+
+
+
+
+
+</div>
+
+
+
+<div class="tabpane" data-title="UsaEpay">
+
+
+
+<figure><img loading="lazy" src="img/68be99a9dbe9.png" alt=""></figure>
+
+
+</div>
+
+
+
+</div>
+
+
+<h3 id="creating-your-screen-flow">Creating your Screen Flow</h3>
+<figure><img loading="lazy" src="img/_need-save-a-card-02.svg" alt=""></figure>
+
+
+<div class="callout callout-info">
+
+
+<p>Note: While not absolutely necessary, payment methods will usually be saved under Salesforce Contacts or Accounts. In these instructions, we assume you are relating saved Payment Methods to Contacts in Salesforce. You can adapt these instructions to your unique use case.&#x20;</p>
+</div>
+
+
+<p>To securely save a card or an ACH payment method from the Contact or Account record so that it can be used for future payments, create a <strong>Save Card Screen Flow</strong> using Paytram elements, then launch the Flow from the Contact or Account record to save the card relative to that Contact or Account. You may also choose to give users the option to save a card whilst making a payment.</p>
+<p><br>Paytram includes a field called <strong>Customer Profile ID</strong> on the Contact object. This field is used to store the Customer Profile ID that is generated the first time a customer is created in the gateway.  You will reference this field to determine if the Customer has already been created in the Gateway (in which case only the Payment Method needs to be created in the Gateway) or if both the Customer and the Payment Method need to be created in the Gateway.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-03.svg" alt=""></figure>
+
+<p>Just as you would do if making a charge, design a Screen Flow with credit card input fields. You can pre-fill the fields for name, address, etc. from the Contact record to the Screen Flow fields, or choose to map those values directly to the Save Customer Subflow. You will also want to check if the Customer Profile ID field has a value. If so, you will want to use that value in your Flow when creating a Payment Method and skip the Create Customer step (which would have otherwise created a new Customer Profile ID). Below are the steps for creating that Flow.<br></p>
+<div class="callout callout-info">
+
+
+<p>Note: In addition to saving the card, you may want to make a charge at the same time. If so, design the Flow to <strong>first save the card</strong>, and only then <strong>charge the saved card</strong>. You cannot first make a charge and then save the card, because once the card is charged, the secure, one-time use token used to charge the card will not be available to save the card as well.</p>
+</div>
+
+
+<p><br>Use a Get Records element and create a resource for the Contact ID that you want to relate to the saved payment method.<br></p>
+<div class="tabset">
+
+
+
+<div class="tabpane" data-title="Most Gateways">
+
+
+<p>Follow the 2 step instructions below to create a <strong>customer</strong>, then create the <strong>payment method</strong> separarely. This allows you to create multiple payments methods under a single customer.</p>
+</div>
+
+
+
+<div class="tabpane" data-title="Second Tab">
+
+
+<p>When using the NMI gateway, you will create the customer and save the payment method using the Paytram - NMI - Save Payment Method subflow. This is because each payment method will be saved under a new customer in the gateway (even if is the same payor).  We will indicate which areas to skip below.</p>
+</div>
+
+
+
+</div>
+
+
+<figure><img loading="lazy" src="img/_need-save-a-card-04.svg" alt=""></figure>
+
+<ol>
+<li>Add a Screen element to the canvas and configure it with your input fields like Name, (Amount to Charge - if you are saving and charging at the same time), etc.</li>
+<li><ol>
+<li>Add the Credit Card Input custom component to your Screen. This component outputs a token for the credit card. Configure the fields:</li>
+<li><ol>
+<li><p>API Name: This is your choice.</p>
+</li>
+<li><p>External Named Credential: ‘AcceptBlueExternal’ (or the API name you chose when you created it.)</p>
+</li>
+<li><p>Named Credential Paytram: ‘AcceptBluePaytram’ (or the API name you created it.)</p>
+</li>
+<li><p>Action: Pass in the action output for the Process Card Component.</p>
+</li>
+<li><p>Label: Enter a label for the component or leave blank.</p>
+</li>
+<li><p>Using Accept Blue Sandbox: As appropriate, set this Global Constant to ‘True’ or ‘False’.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-05.svg" alt=""></figure></li>
+</ol>
+</li>
+<li>Add the Paytram Process Card Button to the Screen Flow and configure the fields.</li>
+<li><ol>
+<li><p>API Name: Your choice or ‘‘button’</p>
+</li>
+<li><p>Label: Your choice or ‘Save Card’.</p>
+</li>
+<li><p>Navigate on Click: Set to ‘True’.</p>
+</li>
+<li><p>Set Component Visibility: Always.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-06.svg" alt=""></figure></li>
+</ol>
+</li>
+<li>Click Done.</li>
+</ol>
+</li>
+</ol>
+<div class="tabset">
+
+
+
+<div class="tabpane" data-title="Most Gateways">
+
+
+<p>Continue below</p>
+</div>
+
+
+
+<div class="tabpane" data-title="NMI">
+
+
+<p>You will not be checking if the contact has a customer profile id, nor creating a seprate customers and payment methods. Once you have your card input configured, skip to the Saving payment method instructions below.</p>
+</div>
+
+
+
+</div>
+
+
+<ol>
+<li>Next, add a Decision element to the canvas to check if the Contact’s Customer Profile ID field is null.</li>
+<li><ol>
+<li><p>If null, continue to update the Contact record and create a Customer Profile ID. (See Step 4.)</p>
+</li>
+<li><p>If not null, store the value of the Customer Profile ID in a variable and proceed to creating the Payment Method.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-07.svg" alt=""></figure></li>
+</ol>
+</li>
+<li>If the Contact does not have an Accept Blue Customer Profile ID, you can use Paytram components to update the Contract record and then save the card using the Save Card Flow using Paytram components. Under your ‘No’ Decision path, add the Paytram – AcceptBlue - Save Customer Subflow and map the following fields:</li>
+<li><ol>
+<li><p>Info_FirstName: From the Screen Flow or Contact record.</p>
+</li>
+<li><p>Info_LastName: From the Screen Flow or Contact record.</p>
+</li>
+<li><p>Info_NamedCredential: ‘AcceptBlue’.</p>
+</li>
+<li><p>The Contact’s Salesforce ID (optional).<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-08.svg" alt=""></figure></li>
+<li><p>Check the Manually Assign Variables checkbox. Then:</p>
+</li>
+<li><ol>
+<li>Create text variables for the Error Message and Customer Profile ID responses.</li>
+<li>Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made.</li>
+</ol>
+</li>
+<li><p>Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.<br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-09.svg" alt=""></figure></li>
+</ol>
+</li>
+</ol>
+<p>Now that the Customer Profile ID is either created - or previously created and retrieved - you can move on to creating the Payment Method in Accept Blue.</p>
+<div class="tabset">
+
+
+
+<div class="tabpane" data-title="All Gateways">
+
+
+<p>Follow the instructions below</p>
+</div>
+
+
+
+<div class="tabpane" data-title="USAePay">
+
+
+<p>You cannot save a payment method directly using the card token. Instead follow these directions.</p>
+<ol>
+<li>After saving the customer, create a $1 authorization using the PayTram - Usaepay - Authorize Card subflow.&#x20;</li>
+<li>Retrieve back the Transaction ID from the response</li>
+<li>Follow the instructions below to use the Save Payment Method subflow.<ol>
+<li>Instead of mapping the CC_CreditToken, you will map the Auth_TransactionId field with the Transaction ID you received from the $1 step.</li>
+</ol>
+</li>
+<li>Continue mapping the other fields as described below.</li>
+</ol>
+</div>
+
+
+
+<div class="tabpane" data-title="NMI">
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+<h3 id="saving-the-payment-method">Saving the Payment Method</h3>
+<ol start="5">
+<li>Add the Save Payment Method Subflow to your Save Card Flow.</li>
+<li>Map the following fields:</li>
+<li><ol>
+<li><p>Info_FirstName: From Screen Flow or Contact record.</p>
+</li>
+<li><p>Info_LastName: From Screen Flow or Contact record.</p>
+</li>
+<li><p>Info_NamedCredential: ‘AcceptBlue’</p>
+</li>
+<li><p>CC_CreditCardToken: The output Token of the Credit Card fields component. (Navigate to that Screen Flow component and you will see the Token value to select).\ <br></p>
+<figure><img loading="lazy" src="img/_need-save-a-card-10.svg" alt=""></figure></li>
+<li><p>Info_CustomerProfileID: The newly created or retrieved Customer Profile ID. (this is not needed for NMI)</p>
+</li>
+<li><p>Optionally, map the Info_Street and Info_Zip fields as well.</p>
+</li>
+<li><p>If saving an ACH method instead of a credit card, set the Info_SaveACH switch to ‘Included’ and map the following fields:&#x20;</p>
+</li>
+<li><ol>
+<li>ACH Account Number</li>
+<li>Account Type (checking or savings)</li>
+<li>Routing number fields<br>(These 3 fields are mapped instead of the CC_CreditCardToken)</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>Check the Manually Assign Variables checkbox.</li>
+<li><ol>
+<li>Create text variables for the Error Message and Payment Profile ID responses</li>
+<li>Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made.</li>
+<li>Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.</li>
+</ol>
+</li>
+<li>Use a Create Records element to save the payment method as a record.<br><br>Use the values from the newly created Gateway Log Record you have just mapped in the Save Payment Method Subflow. You need to follow this process because certain data, like the card&#39;s last four digits, expiration date, and other information, was not directly accessible by Salesforce when it was entered in the Secure Credit Card Input component. Instead, it is stored in the Gateway Log Record, which is created when the payment method is saved to the Gateway.<br></li>
+</ol>
+<p>In the Create Records element, assign the following field values:</p>
+<ol>
+<li>Payment method name: Input any value. Paytram installs a Flow that will rename the payment method with an appropriate name in the format {Contact Name} | Credit Card or ACH | Credit Card Type | Expiration Date. You can see this on the Payment Method record page:<br><br><img loading="lazy" src="img/_need-save-a-card-11.svg" alt="">\ <br></li>
+<li>Active: True</li>
+<li>Contact: the Contact’s Salesforce ID</li>
+<li>Payment Profile ID: The ID that was generated by the Gateway (for NMI this will be the same value as the customer profile id)</li>
+<li>Customer Profile ID: The ID that was generated by the Gateway (for NMI this will be the same value as the payment profile id)</li>
+<li>Type: Credit Card or ACH</li>
+<li>Payment Gateway: Accept Blue</li>
+<li>First and Last Name: The Cardholder name&#x20;</li>
+<li>Account Type: Gateway Log &gt; Account Type</li>
+<li>Expiration Date: Gateway Log &gt; Expiration Date</li>
+<li>Last Four: Create a new formula variable to compute the last four characters of the Gateway Log &gt; Card/Account Number to use for this field.</li>
+<li>The card is now successfully saved. If you want to charge the card now with an initial amount, follow the below steps, starting from step 3.</li>
+<li>Save the Flow.</li>
+</ol>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="charge-ach.html"><small>Previous</small>Charge a bank account (ACH)</a>
+      <a class="next" href="charge-a-saved-card.html"><small>Next</small>Charge a saved card</a>
+    </div>
+  </main>
+  <aside class="toc">
+    <p>On this page</p><ul><li class="l3"><a href="#required-data">Required Data</a></li><li class="l3"><a href="#logical-next-steps-to-do-in-your-screenflow">Logical next steps to do in your Screenflow</a></li><li class="l2"><a href="#saving-cards">Saving Cards</a></li><li class="l3"><a href="#understanding-customers-and-payment-profiles">Understanding Customers and Payment Profiles</a></li><li class="l3"><a href="#creating-your-screen-flow">Creating your Screen Flow</a></li><li class="l3"><a href="#saving-the-payment-method">Saving the Payment Method</a></li></ul>
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

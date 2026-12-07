@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up recurring payments | Paytram guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap wide">
+    <a class="logo" href="../index.html"><img src="../img/logo.png" alt="Paytram"></a>
+    <ul>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../index.html#solutions">Solutions</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="../demo.html">Demo</a></li>
+      <li><a href="index.html" class="active">Guide</a></li>
+      <li><a href="../partners.html">Partners</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="https://cal.com/sruly/15">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://ftdigital.my.site.com/paytram/s/">Get Paytram Plus</a>
+    </div>
+  </div>
+</header>
+<div class="guidebar">
+  <div class="wrap wide">
+    <a class="gtitle" href="index.html"><span class="gmark">P</span>Paytram guide</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="What do you need help with?" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side" aria-label="Guide">
+    <a class="side-home" href="index.html">Guide home</a>
+    <div class="side-group"><p>Start here</p><ul><li><a href="read-this-first.html">Read this first</a></li><li><a href="install.html">Install Paytram</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="side-group"><p>Connect your gateway</p><ul><li><a href="accept-blue.html">Connect Accept Blue</a></li><li><a href="authorize-net.html">Connect Authorize.net</a></li><li><a href="cardknox.html">Connect Cardknox / Sola</a></li><li><a href="nmi.html">Connect NMI</a></li><li><a href="stripe.html">Connect Stripe</a></li><li><a href="usaepay.html">Connect USAePay</a></li><li><a href="permissions.html">Give users access</a></li></ul></div><div class="side-group"><p>Take payments</p><ul><li><a href="charge-a-card.html">Charge a card</a></li><li><a href="authorize-a-card.html">Authorize a card</a></li><li><a href="capture-an-authorization.html">Capture an authorization</a></li><li><a href="charge-ach.html">Charge a bank account (ACH)</a></li></ul></div><div class="side-group"><p>Saved cards and recurring</p><ul><li><a href="save-a-card.html">Save a card</a></li><li><a href="charge-a-saved-card.html">Charge a saved card</a></li><li><a href="recurring-payments.html" class="on" aria-current="page">Set up recurring payments</a></li></ul></div><div class="side-group"><p>Voids and refunds</p><ul><li><a href="void-a-payment.html">Void a payment</a></li><li><a href="refund-a-payment.html">Refund a payment</a></li></ul></div><div class="side-group"><p>Payment forms</p><ul><li><a href="payment-forms.html">Build a payment form</a></li></ul></div><div class="side-group"><p>Paytram Free</p><ul><li><a href="free-install.html">Install Paytram Free</a></li><li><a href="free-configure.html">Configure Paytram Free</a></li><li><a href="free-usage.html">Use Paytram Free</a></li></ul></div>
+    <div class="side-foot">
+      <a href="#">Read all as Markdown</a>
+      <a href="#">Suggest an edit</a>
+    </div>
+  </nav>
+  <main class="article">
+    <p class="crumb"><a href="index.html">Guide</a> <span>/</span> Saved cards and recurring</p>
+    <h1>Set up recurring payments</h1>
+    <p class="summary">Charge on a schedule with Flow.</p>
+    <div class="prose"><div class="callout callout-warning">
+
+
+<p><strong>The screenshots and names of Components and Fields were taken on an installation that was using the ‘Accept Blue’ gateway. Other gateways screens and components will be similar but a bit different, and the names of the fields will be specific to the gateway you are configuring for (eg. ‘Authorize.net Credit Card Fields Component’ instead of ‘Accept Blue Credit Card Fields Component’)</strong></p>
+</div>
+
+
+<p>Charging recurring payments is functionally the same as Charging Previously Saved Cards, except that the payments will process automatically on a schedule.</p>
+<p>Paytram includes tools to create multiple recurring payments easily, for use when setting up subscriptions or splitting payments.</p>
+<br>
+
+<h3 id="required-data">Required Data</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data you will need to setup recurring payment records</th>
+<th>Where to get this data from</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The Total Amount to charge</td>
+<td>A screenflow field or data stored in a record.</td>
+<td><p><br></p></td>
+</tr>
+<tr>
+<td># of payments to make</td>
+<td>(ie 12 payments)</td>
+<td><p><br></p></td>
+</tr>
+<tr>
+<td>Frequency and Interval of payments</td>
+<td>This will compute the Date to charge</td>
+<td><p><br></p></td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data you will need to charge a recurring payment record</th>
+<th>Where to get this data from</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Named Credential</td>
+<td>API Name of the Credential you created with the Configuration steps above.</td>
+<td>This will generally be constant, but can vary if you are using Paytram with multiple gateway accounts</td>
+</tr>
+<tr>
+<td>Customer Profile ID</td>
+<td>Payment Method record</td>
+<td><p><br></p></td>
+</tr>
+<tr>
+<td>Customer Payment ID</td>
+<td>Payment Method record</td>
+<td><p><br></p></td>
+</tr>
+</tbody></table></div>
+<p>\ <br></p>
+<h3 id="logical-next-steps-to-do-in-your-screenflow">Logical next steps to do in your Screenflow</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If the transaction was successful</th>
+<th>If the transaction failed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create or update a record in Salesforce that represents the charge that was made (e.g., a Payment record)</td>
+<td>Show the error message response</td>
+</tr>
+</tbody></table></div>
+<p>Recurring payments can be made from any record that has fields to reference for amount, date, and payment method to charge. (Actually, the payment method doesn’t necessarily need to be stored or related to the record. For example, your workflow might support a default payment record marked as default to be retrieved and used for the charge).<br></p>
+<p>A new scheduled flow (usually scheduled to run once per day), will retrieve records marked to be processed on the current date and process the charge by passing the Named Credential, Amount, Customer Profile ID and Payment Profile ID.</p>
+<p><strong>There are therefore two separate parts to consider when dealing with recurring payments:</strong></p>
+<ul>
+<li>Creating the records at the desired recurring schedule (i.e. monthly, weekly, annually, etc.)<ul>
+<li>E.g. a $1200 balance is to be made with twelve $100 payments on the 1st of the month, so 12 payment records dated 1/1, 2/1, 3/1 etc need to be created.</li>
+</ul>
+</li>
+<li>Processing the charges on the correct dates<ul>
+<li>E.g. A flow needs to run on a daily schedule to retrieve all payments dated for the current date that are scheduled for payment, and process them using the appropriate Payment Method.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-methods-to-setup-records-for-recurring-payments">2 methods to setup records for recurring payments</h3>
+<h4>Creating multiple records according to a recurring schedule</h4>
+<p>Paytram includes a calculator to help split and calculate dates for recurring schedules.</p>
+<p>For example, a payment of $1200 split over 12 months would equal 12 payments of $100 each. Creating those 12 payment records - each dated with the correct date - would be time consuming. Using the Paytram - Tool - Schedule Payments Calculator Subflow helps to manage this challenge.</p>
+<p>When creating a new Flow to use the Schedule Payments Calculator Subflow, you will need to calculate or explicitly set the:&#x20;</p>
+<ul>
+<li>Date to Start</li>
+<li>Number of Payments</li>
+<li>Total Amount to Charge (which will be split by the number of payments for each instance of the charge)</li>
+</ul>
+<ol>
+<li><p>Create a Flow called, for example, ‘Create Recurring Payments’.</p>
+</li>
+<li><p>Configure the Screen with the Date to Start, Number of Payments, Frequency of Payments (if there is more than one option) and Total Amount to Charge fields.<br><br>\ <br></p>
+<figure><img loading="lazy" src="img/_need-recurring-payments-01.svg" alt=""></figure></li>
+<li><p>Add the Paytram - Tool - Schedule Payments Calculator Subflow to the canvas and (for general usage) map the following fields:</p>
+</li>
+<li><ol>
+<li>Frequency (appropriate values are Monthly, Weekly, Quarterly, or Annually)</li>
+<li># of iterations: Number of payments</li>
+<li>Start Date: Date to Start</li>
+<li>Total Amount: Total amount to charge</li>
+</ol>
+</li>
+</ol>
+<figure><img loading="lazy" src="img/_need-recurring-payments-02.svg" alt=""></figure>
+
+<p>For our example of $1200, with the Number of iterations as 12 and a start date of 1/1/2025, the calculator will return values of $100 for AmountPerPayment, 1/1/2025 for FirstScheduledDate, 12/1/2025 for LastScheduledDate, and the following dates for the date collection variable: 1/1/2025, 2/1/2025, 3/1/2025, 4/1/2025, 5/1/2025…..12/1/2025.</p>
+<p>You can then loop that date collection to iterate the dates and create correctly dated payment records. You will likely want to add a flag in the record to indicate that this record was not paid (i.e. have a Paid checkbox that is unchecked, or a checkbox that indicates that this is a future scheduled credit card payment), and perhaps to indicate that the scheduled date vs. the paid date, should they be different.<br></p>
+<p>Additionally, you will likely want to reference the payment method to charge. This can be done as a step in the Flow similar to the Charging Previously Saved Cards sample Flow above (e.g. allow the user to choose the desired card to charge). Store the selected card as a lookup in the payment record you will be creating so that it will be available to pass to the Charge Saved Payment Method Flow.</p>
+<h3 id="advanced-usage"><strong>Advanced usage</strong></h3>
+<p>Some tips for advanced users:</p>
+<ul>
+<li>You can use custom months between payments instead of frequency. For example, 8 would create a date collection like 1/1/2025, 9/1/2025, 5/1/2026, etc.</li>
+<li>If you would like to charge the last day of the calendar month (which is not constant as months can have between 28 and 31 days), enable Use Last Day of Month.</li>
+<li>If Use Start Date For First Payment is also enabled and has a value, then the first date in the collection would be the date specified, and the second payment would be the last day of the following month. This can be useful if you would like to charge most payments on the last day of the month, but the first payment is to be made earlier.</li>
+</ul>
+<h3 id="creating-open-ended-recurring-payments-subscriptions">Creating open ended recurring payments (subscriptions)&#x20;</h3>
+<p>If you would like to charge the same amount on a schedule as is commonly used for subscription fees and do not want to create multiple post dated payment records as placeholders for the payments, then you would not use the Paytram Subflow calculator tool. Instead, you would simply need a record with the following fields:</p>
+<ul>
+<li>Amount to charge</li>
+<li>Day of month to charge</li>
+<li>Payment method lookup</li>
+<li>Alternatively, you can create a ‘Default’ checkbox field on a payment method and get the default payment method of the Contact each time the recurring payment is run.</li>
+<li>End date or Flag for Active/Inactive<br></li>
+</ul>
+<p>Follow the instructions below to learn how to charge the desired amount on the correct day.</p>
+<h3 id="processing-the-charges-on-the-correct-dates">Processing the charges on the correct dates</h3>
+<div class="callout callout-info">
+
+
+<p>Note: This process can be used for any future dated payment. For example, a one-time future payment. It is not exclusive to a set of recurring payments.</p>
+</div>
+
+
+<p>To charge payment records that have a date, amount, and lookup to a payment method, create a Scheduled Flow that runs daily at a specific time. For example, 6 AM daily.</p>
+<ol>
+<li>Get all records that match the criteria. For example, get all payment records dated today that have a related payment method lookup, that are unpaid, or have some other flag indicating that they are eligible to charge.</li>
+<li>Insert a Wait element in the Scheduled Flow. (The minimum amount of time to wait is one minute. This is not a feature of Paytram but a limitation of Salesforce.) Add the Charge Payment Method Recurring Subflow and map the following fields:</li>
+<li><ol>
+<li>Info_Amount: The amount to charge.</li>
+<li>Info_CustomerProfileId: The Customer Profile Id from the referenced payment method.</li>
+<li>Info_PaymentProfileId: the payment profile id of the looked up payment method</li>
+<li>Info_NamedCredential: &#39;AcceptBlue&#39;</li>
+<li>Info_Description and info_Invoice: optional</li>
+</ol>
+</li>
+<li>Check the Manually Assign Variables checkbox</li>
+<li><ol>
+<li>Create text variables for the Error Message and Transaction ID responses</li>
+<li>Create a record variable for the GatewayLogRecord that is created when the charge card transaction is made</li>
+<li>Create a boolean variable for the WasError response. This is a true/false value that tells you if the transaction was successful or not.</li>
+</ol>
+</li>
+<li>Use a decision element to determine whether to display the error message (if applicable) or update the payment record in Salesforce if the payment was successful to indicate that it was paid (i.e. check a Paid checkbox).&#x20;</li>
+<li>You MUST also specify a fault path for each component of the Flow. Without that, Salesforce will retry any failed flows which may result in duplicate charges being generated for your customers.</li>
+</ol>
+<p>\ <br></p>
+</div>
+    <div class="helpful">
+      <span>Did this page help?</span>
+      <button>Yes</button><button>No</button>
+      <a href="#">Contact support</a>
+    </div>
+    <div class="pager">
+      <a class="prev" href="charge-a-saved-card.html"><small>Previous</small>Charge a saved card</a>
+      <a class="next" href="void-a-payment.html"><small>Next</small>Void a payment</a>
+    </div>
+  </main>
+  <aside class="toc">
+    <p>On this page</p><ul><li class="l3"><a href="#required-data">Required Data</a></li><li class="l3"><a href="#logical-next-steps-to-do-in-your-screenflow">Logical next steps to do in your Screenflow</a></li><li class="l3"><a href="#2-methods-to-setup-records-for-recurring-payments">2 methods to setup records for recurring payments</a></li><li class="l3"><a href="#advanced-usage">Advanced usage</a></li><li class="l3"><a href="#creating-open-ended-recurring-payments-subscriptions">Creating open ended recurring payments (subscriptions)</a></li><li class="l3"><a href="#processing-the-charges-on-the-correct-dates">Processing the charges on the correct dates</a></li></ul>
+    <div class="toc-card">
+      <b>Want us to set it up?</b>
+      <span>QuickStart: we connect your gateway and build your first Flows.</span>
+      <a href="https://cal.com/sruly/15">Book a QuickStart →</a>
+    </div>
+  </aside>
+</div>
+<div class="mock-note">Guide mockup v1</div>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
